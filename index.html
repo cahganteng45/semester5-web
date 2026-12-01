@@ -8710,5 +8710,353 @@ table.t{width:100%;border-collapse:collapse}.t th,.t td{border:1px solid #111;pa
 const _kmkLogout = typeof logout === "function" ? logout : null;
 if (_kmkLogout) logout = function () { kmkData = null; kmkLoaded = false; kmkDraft = null; return _kmkLogout.apply(this, arguments); };
 </script>
+<style id="skin-css">
+/* ===== KOLEKSI SKIN & MISI ===== */
+html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 70%);background-attachment:fixed}
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(min-width:640px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.skc{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-m);transition:transform .15s}
+.skc:active{transform:scale(.97)}
+.skc.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.skc.lock .skm{filter:grayscale(.85) brightness(.92)}
+.sklk{position:absolute;right:16px;top:16px;font-size:16px}
+.skm{height:78px;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden;position:relative}
+.skm i{display:block;height:8px;width:42%;border-radius:4px}
+.skm div{flex:1;border:1px solid;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.skm div b{display:block;height:5px;width:80%;border-radius:3px}
+.skm u{position:absolute;right:8px;bottom:8px;text-decoration:none;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px}
+.skn{font-weight:700;font-size:14px;line-height:1.25}
+.skr{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;color:#fff}
+.sks{font-size:12px;color:var(--mute)}
+.skmis{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.skmi{display:flex;gap:12px;align-items:center;padding:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-m)}
+.skmi .ic{font-size:26px;width:44px;height:44px;display:grid;place-items:center;background:var(--brand-soft);border-radius:12px;flex-shrink:0}
+.skmi .tx{flex:1;min-width:0}.skmi .tx b{display:block;font-size:14.5px}
+.skmi .tx small{display:block;color:var(--mute);font-size:12px;margin:1px 0 6px}
+.skmi .btn{padding:8px 12px;font-size:13px;flex-shrink:0}
+.skbar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.skbar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.skprev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.skprev .skm{height:96px}.skprev small{display:block;text-align:center;font-size:11px;color:var(--mute);margin-top:4px}
+#skSheet .modal{max-width:420px;max-height:90vh;overflow-y:auto}
+#skSheet h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.skad{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-m);margin-bottom:8px}
+.skad summary{padding:12px 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
+.skad summary::-webkit-details-marker{display:none}
+.skad summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skad .bd{padding:0 14px 14px}
+.skad .field{margin-bottom:10px}.skad .field label{font-size:12px}
+.skad .input{padding:10px 12px;font-size:14px}
+.skchk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:10px}
+.skchk input{width:20px;height:20px;accent-color:var(--brand)}
+.skpal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.skpal label{font-size:10.5px;text-align:center;color:var(--mute);display:block}
+.skpal input[type=color]{width:100%;height:34px;border:1.5px solid var(--line);border-radius:8px;padding:0;background:none;cursor:pointer}
+.skpt{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:8px 0 6px}
+.skrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.skrow .btn{padding:10px 14px;font-size:13px}
+#skJson{width:100%;min-height:110px;font:12px/1.4 ui-monospace,monospace}
+</style>
+<script id="skin-js">
+(function () {
+  "use strict";
+  var LS = window.localStorage, $$ = function (id) { return document.getElementById(id); };
+  var RAR = { common: ["Umum", "#8b93a1"], rare: ["Langka", "#2f7de1"], epic: ["Epik", "#9b4be0"], legend: ["Legendaris", "#e8930c"] };
+  var METRICS = { days: "Hari aktif", streak: "Streak hari beruntun", msgs: "Pesan terkirim (forum + grup)", forum: "Pesan forum", gchat: "Pesan grup kelas", uploads: "Materi diupload", tasks: "Tugas diselesaikan", reacts: "Reaksi pesan", avatar: "Pasang foto profil", collected: "Skin terkoleksi" };
+  var PKEYS = [["bg", "Latar"], ["surface", "Kartu"], ["ink", "Teks"], ["mute", "Redup"], ["line", "Garis"], ["brand", "Aksen"], ["onBrand", "Teks aksen"]];
+  var VARS = { bg: "--bg", surface: "--surface", ink: "--ink", mute: "--mute", line: "--line", brand: "--brand", onBrand: "--on-brand" };
+
+  /* ---------- katalog bawaan ---------- */
+  var pal = function (a) { var o = {}; PKEYS.forEach(function (k, i) { o[k[0]] = a[i]; }); return o; };
+  var DEF_SKINS = [
+    ["sakura", "Sakura Pagi", "🌸", "common", "Pink lembut yang bikin semangat belajar.", ["#fff1f5", "#fffafc", "#3b1f2b", "#8a6577", "#f4d3df", "#d6336c", "#ffffff"], ["#1d0f16", "#2a1620", "#ffe8f0", "#c79ab0", "#3d2230", "#ff7eb0", "#2a0f1b"]],
+    ["mint", "Mint Segar", "🍃", "common", "Hijau mint yang adem di mata.", ["#eefaf4", "#fbfffd", "#12332a", "#5b8576", "#cfeadd", "#0f9d6e", "#ffffff"], ["#0d1a15", "#14261f", "#e3fff3", "#8bbfa9", "#1f3a30", "#3ee0a6", "#06251a"]],
+    ["ocean", "Samudra", "🌊", "rare", "Biru laut yang tenang dan fokus.", ["#eaf3ff", "#fbfdff", "#0b2447", "#55709a", "#cfe0f7", "#1d5fd0", "#ffffff"], ["#061226", "#0c1d3a", "#e6f0ff", "#8aa8d6", "#16305c", "#4da3ff", "#04152e"]],
+    ["sunset", "Senja Jingga", "🌇", "rare", "Hangat seperti langit sore.", ["#fff3e6", "#fffaf4", "#3a1d0b", "#946a4b", "#f7d9bd", "#e8590c", "#ffffff"], ["#1e1008", "#2b1a0f", "#ffeedd", "#d1a37c", "#43281a", "#ff9142", "#2b1204"]],
+    ["lavender", "Lavender Dream", "💜", "epic", "Ungu pastel penuh imajinasi.", ["#f3eeff", "#fcfaff", "#261a47", "#7a6aa8", "#ddd2f7", "#7c3aed", "#ffffff"], ["#130d24", "#1e1636", "#efe9ff", "#a999d6", "#2f2354", "#a78bfa", "#1b0f3a"]],
+    ["matcha", "Matcha Latte", "🍵", "epic", "Hijau tua yang kalem dan elegan.", ["#f1f3e6", "#fbfcf3", "#29321a", "#6d7a4b", "#dde3c3", "#5b7c1e", "#ffffff"], ["#12170a", "#1b2210", "#eef5d8", "#a3b57a", "#2b3519", "#a3c94b", "#172208"]],
+    ["neon", "Neon Cyber", "⚡", "legend", "Tampilan futuristik penuh energi.", ["#e9fbff", "#f9feff", "#002b36", "#3f7f8c", "#bfeaf2", "#0891b2", "#ffffff"], ["#05060f", "#0b0e24", "#e0f7ff", "#7aa7c7", "#1a2150", "#22d3ee", "#00121a"]],
+    ["gold", "Emas Prestise", "👑", "legend", "Khusus para kolektor sejati.", ["#fff8e1", "#fffdf5", "#3b2a00", "#8a6d1f", "#f1deaa", "#b8860b", "#ffffff"], ["#14100a", "#201a0f", "#fff3cf", "#cbb26a", "#3a2f14", "#ffd24a", "#2a1d00"]]
+  ];
+  var DEF_MIS = [
+    ["m_days", "Anak Rajin", "Buka Study Hub di 3 hari berbeda.", "📅", "days", 3, "sakura"],
+    ["m_forum", "Aktif di Forum", "Kirim 10 pesan di forum kelas.", "💬", "forum", 10, "mint"],
+    ["m_tasks", "Pejuang Tugas", "Selesaikan 5 tugas.", "✅", "tasks", 5, "ocean"],
+    ["m_streak", "Streak 7 Hari", "Buka aplikasi 7 hari berturut-turut.", "🔥", "streak", 7, "sunset"],
+    ["m_avatar", "Tampil Beda", "Pasang foto profilmu.", "🖼️", "avatar", 1, "lavender"],
+    ["m_upload", "Berbagi Itu Indah", "Upload 3 materi untuk teman sekelas.", "📤", "uploads", 3, "matcha"],
+    ["m_chat", "Teman Kelas", "Kirim 40 pesan (forum + grup).", "🤝", "msgs", 40, "neon"],
+    ["m_collect", "Kolektor", "Kumpulkan 5 skin.", "🏆", "collected", 5, "gold"]
+  ];
+  function defCfg() {
+    var skins = [{ id: "default", name: "Klasik", emoji: "⚪", rarity: "common", desc: "Tampilan bawaan. Ikut tema dan warna aksen pilihanmu.", free: true, light: pal(["#f2f2f4", "#ffffff", "#111113", "#6b6b73", "#e2e2e6", "#111111", "#ffffff"]), dark: pal(["#000000", "#101012", "#f2f2f3", "#8e8e93", "#242428", "#e5e5e5", "#111111"]) }];
+    DEF_SKINS.forEach(function (s) { skins.push({ id: s[0], name: s[1], emoji: s[2], rarity: s[3], desc: s[4], free: false, light: pal(s[5]), dark: pal(s[6]) }); });
+    return { v: 1, skins: skins, missions: DEF_MIS.map(function (m) { return { id: m[0], title: m[1], desc: m[2], icon: m[3], metric: m[4], target: m[5], reward: m[6], active: true }; }) };
+  }
+  function clean(c) {
+    if (!c || !Array.isArray(c.skins) || !Array.isArray(c.missions)) return null;
+    var col = function (v) { return /^#[0-9a-f]{6}$/i.test(v) ? v : "#888888"; };
+    var cp = function (p) { if (!p) return null; var o = {}; PKEYS.forEach(function (k) { o[k[0]] = col(p[k[0]]); }); return o; };
+    var slug = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); };
+    var skins = c.skins.map(function (s) { return { id: slug(s.id), name: String(s.name || "Skin").slice(0, 30), emoji: String(s.emoji || "🎨").slice(0, 4), rarity: RAR[s.rarity] ? s.rarity : "common", desc: String(s.desc || "").slice(0, 120), free: !!s.free, light: cp(s.light), dark: cp(s.dark) }; }).filter(function (s) { return s.id && s.light && s.dark; });
+    if (!skins.some(function (s) { return s.id === "default"; })) skins.unshift(defCfg().skins[0]);
+    var missions = c.missions.map(function (m) { return { id: slug(m.id), title: String(m.title || "Misi").slice(0, 40), desc: String(m.desc || "").slice(0, 120), icon: String(m.icon || "🎯").slice(0, 4), metric: METRICS[m.metric] ? m.metric : "days", target: Math.max(1, Math.min(9999, Math.floor(+m.target) || 1)), reward: slug(m.reward), active: m.active !== false }; }).filter(function (m) { return m.id; });
+    return { v: 1, skins: skins, missions: missions };
+  }
+  var jget = function (k) { try { return JSON.parse(LS.getItem(k)); } catch (e) { return null; } };
+  var CFG = clean(jget("s5_sk_cfg")) || defCfg();
+  var saveCfg = function () { try { LS.setItem("s5_sk_cfg", JSON.stringify(CFG)); } catch (e) {} };
+
+  /* ---------- state pengguna ---------- */
+  var ST = null, STU = "";
+  var who = function () { try { return String(currentUser || (token ? LS.getItem("s5_sk_last") : "") || "").toLowerCase(); } catch (e) { return ""; } };
+  var blank = function () { return { equipped: "default", unlocked: [], claimed: [], notified: [], c: { forum: 0, gchat: 0, uploads: 0, tasks: 0, reacts: 0, avatar: 0 }, days: [], best: 0, doneIds: [], all: false, t: 0 }; };
+  function loadST() {
+    var u = who(); if (!u) { ST = null; STU = ""; return; } if (u === STU && ST) return;
+    STU = u; var b = blank(), s = jget("s5_sk_u_" + u) || {}; ST = Object.assign(b, s); ST.c = Object.assign(blank().c, s.c || {});
+  }
+  var pushT = null;
+  function saveST() { if (!ST) return; ST.t = Date.now(); try { LS.setItem("s5_sk_u_" + STU, JSON.stringify(ST)); } catch (e) {} clearTimeout(pushT); pushT = setTimeout(function () { sapi("/api/skins/me", { state: ST }); }, 2500); }
+  var skinOf = function (id) { return CFG.skins.filter(function (s) { return s.id === id; })[0]; };
+  var isAdm = function () { try { return !!isAdmin; } catch (e) { return false; } };
+  var unl = function (id) { var s = skinOf(id); return !!s && (s.free || !!ST && ((ST.all && isAdm()) || ST.unlocked.indexOf(id) > -1)); };
+  var dk = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function streakNow() { var set = {}, d = new Date(), n = 0; ST.days.forEach(function (x) { set[x] = 1; }); if (!set[dk(d)]) d.setDate(d.getDate() - 1); while (set[dk(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
+  function metric(m) {
+    if (!ST) return 0; var c = ST.c;
+    if (m === "days") return ST.days.length; if (m === "streak") return Math.max(ST.best, streakNow()); if (m === "msgs") return c.forum + c.gchat;
+    if (m === "collected") return ST.unlocked.filter(function (id) { var s = skinOf(id); return s && !s.free; }).length; return c[m] || 0;
+  }
+  var misFor = function (sid) { return CFG.missions.filter(function (m) { return m.reward === sid && m.active; }); };
+  var ready = function (m) { return m.active && ST && ST.claimed.indexOf(m.id) < 0 && metric(m.metric) >= m.target && !!skinOf(m.reward); };
+  function dot() {
+    var n = ST ? CFG.missions.filter(ready).length : 0, el = $$("skDot");
+    if (el) { el.textContent = n ? n + " klaim" : ""; el.classList.toggle("hidden", !n); }
+    var d2 = $$("skMisDot"); if (d2) d2.textContent = n ? " (" + n + ")" : "";
+  }
+  function check() {
+    if (!ST) return; var any = false;
+    CFG.missions.forEach(function (m) { if (ready(m) && ST.notified.indexOf(m.id) < 0) { ST.notified.push(m.id); any = true; showToast("🎁 Misi selesai: " + m.title + "! Klaim di Akun › Koleksi Skin"); } });
+    if (any) saveST(); dot();
+  }
+  function track(k, key) {
+    try { if (!ST || (typeof guest !== "undefined" && guest)) return; } catch (e) { return; }
+    if (k === "tasks" && key) { if (ST.doneIds.indexOf(key) > -1) return; ST.doneIds.push(key); ST.doneIds = ST.doneIds.slice(-200); }
+    ST.c[k] = k === "avatar" ? 1 : (ST.c[k] || 0) + 1; saveST(); check(); renderAll();
+  }
+  function touchDay() {
+    if (!ST) return; var t = dk(new Date()); if (ST.days.indexOf(t) > -1) return;
+    ST.days.push(t); ST.days = ST.days.slice(-400); ST.best = Math.max(ST.best, streakNow()); saveST(); check();
+  }
+
+  /* ---------- menerapkan skin ---------- */
+  var isDark = function () { var t = document.documentElement.getAttribute("data-theme"); return t === "dark" || (!t && window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches); };
+  var _applyTheme = window.applyTheme;
+  function applySkin() {
+    var r = document.documentElement, s = ST && skinOf(ST.equipped), on = s && s.id !== "default" && unl(s.id);
+    if (!on) {
+      if (r.dataset.skin) { delete r.dataset.skin; ["--bg", "--surface", "--ink", "--mute", "--line"].forEach(function (v) { r.style.removeProperty(v); }); if (_applyTheme) _applyTheme(); }
+      return;
+    }
+    var p = isDark() ? s.dark : s.light; r.dataset.skin = s.id;
+    Object.keys(VARS).forEach(function (k) { r.style.setProperty(VARS[k], p[k]); });
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = p.bg;
+  }
+  if (_applyTheme) window.applyTheme = function () { _applyTheme(); applySkin(); };
+  function equip(id) {
+    if (!ST || !unl(id)) return; ST.equipped = id; saveST(); applySkin(); renderAll();
+    showToast(id === "default" ? "Kembali ke tampilan Klasik" : "Skin dipakai: " + skinOf(id).name);
+  }
+  function claim(mid) {
+    var m = CFG.missions.filter(function (x) { return x.id === mid; })[0]; if (!m || !ready(m)) return;
+    ST.claimed.push(m.id); if (ST.unlocked.indexOf(m.reward) < 0) ST.unlocked.push(m.reward); saveST(); check(); renderAll();
+    showToast("🎉 Skin " + skinOf(m.reward).name + " terbuka!"); openSheet(m.reward);
+  }
+
+  /* ---------- tampilan ---------- */
+  var mock = function (p) { return '<div class="skm" style="background:' + p.bg + ';color:' + p.ink + '"><i style="background:' + p.brand + '"></i><div style="background:' + p.surface + ';border-color:' + p.line + '"><b style="background:' + p.ink + '"></b><b style="background:' + p.mute + ';width:55%"></b></div><u style="background:' + p.brand + ';color:' + p.onBrand + '">Aa</u></div>'; };
+  var rar = function (s) { return '<span class="skr" style="background:' + RAR[s.rarity][1] + '">' + RAR[s.rarity][0] + "</span>"; };
+  var bar = function (v, t) { return '<div class="skbar"><i style="width:' + Math.min(100, v / t * 100) + '%"></i></div>'; };
+  function renderCol() {
+    var el = $$("skCol"); if (!el || !ST) return;
+    el.innerHTML = CFG.skins.map(function (s) {
+      var ok = unl(s.id), on = ST.equipped === s.id, ms = misFor(s.id)[0];
+      var st = on ? "✓ Sedang dipakai" : ok ? "Ketuk untuk memakai" : ms ? "🔒 " + ms.title : "🔒 Segera hadir";
+      return '<button type="button" class="skc' + (on ? " on" : "") + (ok ? "" : " lock") + '" data-sk="open" data-id="' + esc(s.id) + '">' + (ok ? "" : '<span class="sklk">🔒</span>') + mock(isDark() ? s.dark : s.light) + '<span class="skn">' + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '<span class="sks">' + esc(st) + "</span></button>";
+    }).join("");
+  }
+  function renderMis() {
+    var el = $$("skMis"); if (!el || !ST) return; var list = CFG.missions.filter(function (m) { return m.active; });
+    el.innerHTML = list.length ? list.map(function (m) {
+      var v = Math.min(metric(m.metric), m.target), done = ST.claimed.indexOf(m.id) > -1, rd = skinOf(m.reward);
+      var btn = done ? '<span class="tag">Selesai ✓</span>' : ready(m) ? '<button type="button" class="btn btn-primary" data-sk="claim" data-id="' + esc(m.id) + '">Klaim</button>' : '<span class="tag">' + v + "/" + m.target + "</span>";
+      return '<div class="skmi"><div class="ic">' + esc(m.icon) + '</div><div class="tx"><b>' + esc(m.title) + "</b><small>" + esc(m.desc) + (rd ? " · Hadiah: " + esc(rd.emoji + " " + rd.name) : "") + "</small>" + bar(v, m.target) + "</div>" + btn + "</div>";
+    }).join("") : '<p class="page-sub">Belum ada misi aktif.</p>';
+  }
+  function renderAll() { dot(); if ($$("skCol")) { renderCol(); renderMis(); } var sh = $$("skSheet"); if (sh && !sh.classList.contains("hidden") && curSheet) openSheet(curSheet); }
+  var curSheet = "";
+  function openSheet(id) {
+    var s = skinOf(id), sh = $$("skSheet"); if (!s || !ST) return; curSheet = id; var ok = unl(id), on = ST.equipped === id, h = "";
+    h += "<h3>" + esc(s.emoji) + " " + esc(s.name) + " " + rar(s) + '</h3><p class="page-sub" style="margin:6px 0 0">' + esc(s.desc) + "</p>";
+    h += '<div class="skprev"><div>' + mock(s.light) + "<small>Terang</small></div><div>" + mock(s.dark) + "<small>Gelap</small></div></div>";
+    if (!ok) {
+      var ms = misFor(id); h += ms.length ? ms.map(function (m) { var v = Math.min(metric(m.metric), m.target); return '<div class="skmi" style="margin-bottom:10px"><div class="ic">' + esc(m.icon) + '</div><div class="tx"><b>' + esc(m.title) + "</b><small>" + esc(m.desc) + "</small>" + bar(v, m.target) + "</div><span class=\"tag\">" + v + "/" + m.target + "</span></div>" + (ready(m) ? '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="claim" data-id="' + esc(m.id) + '">Klaim hadiah</button>' : ""); }).join("") : '<p class="page-sub">Belum ada misi untuk skin ini. Tunggu update dari admin ya.</p>';
+    } else h += on ? (id === "default" ? "" : '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:8px" data-sk="equip" data-id="default">Lepas skin (kembali Klasik)</button>') : '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="equip" data-id="' + esc(id) + '">Pakai skin ini</button>';
+    h += '<button type="button" class="btn btn-line" style="width:100%" data-sk="close">Tutup</button>';
+    sh.querySelector(".modal").innerHTML = h; sh.classList.remove("hidden");
+  }
+
+  /* ---------- panel admin ---------- */
+  var FIELDS = {
+    skin: [["name", "Nama", "t"], ["emoji", "Emoji", "t"], ["rarity", "Kelangkaan", "r"], ["desc", "Deskripsi", "t"], ["free", "Gratis untuk semua pengguna", "c"]],
+    mission: [["title", "Judul", "t"], ["icon", "Ikon (emoji)", "t"], ["desc", "Deskripsi", "t"], ["metric", "Syarat", "m"], ["target", "Target", "n"], ["reward", "Hadiah skin", "s"], ["active", "Misi aktif", "c"]]
+  };
+  var fld = function (kind, id, f, o) {
+    var k = f[0], v = o[k], d = ' data-f="' + kind + "|" + id + "|" + k + '"';
+    if (f[2] === "c") return '<label class="skchk"><input type="checkbox"' + d + (v ? " checked" : "") + "> " + f[1] + "</label>";
+    var inp;
+    if (f[2] === "r" || f[2] === "m" || f[2] === "s") {
+      var opts = f[2] === "r" ? Object.keys(RAR).map(function (x) { return [x, RAR[x][0]]; }) : f[2] === "m" ? Object.keys(METRICS).map(function (x) { return [x, METRICS[x]]; }) : CFG.skins.filter(function (s) { return s.id !== "default"; }).map(function (s) { return [s.id, s.emoji + " " + s.name]; });
+      inp = '<select class="input"' + d + ">" + opts.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === v ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + "</select>";
+    } else inp = '<input class="input" ' + (f[2] === "n" ? 'type="number" min="1" max="9999"' : 'type="text" maxlength="120"') + d + ' value="' + esc(v) + '">';
+    return '<div class="field"><label>' + f[1] + "</label>" + inp + "</div>";
+  };
+  var palForm = function (s, mode) { return '<div class="skpt">Warna ' + (mode === "light" ? "terang" : "gelap") + '</div><div class="skpal">' + PKEYS.map(function (k) { return "<div><label>" + k[1] + '</label><input type="color" data-f="pal|' + esc(s.id) + "|" + mode + "." + k[0] + '" value="' + s[mode][k[0]] + '"></div>'; }).join("") + "</div>"; };
+  function renderAdmin() {
+    var el = $$("skAdmin"); if (!el) return;
+    var open = {}; el.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.k] = 1; });
+    var h = '<div class="card"><h3>Koleksi skin &amp; misi</h3><p class="page-sub" style="margin:0">Ubah skin dan misi di bawah. Perubahan langsung tersimpan di perangkat ini. Tekan <b>Publikasikan</b> agar semua pengguna ikut menerimanya.</p></div>';
+    h += '<div class="skrow"><button type="button" class="btn btn-primary" data-ad="pub">Publikasikan ke semua</button><button type="button" class="btn btn-soft" data-ad="allme">' + (ST && ST.all ? "Kunci lagi skin saya" : "Buka semua skin (tes)") + '</button></div>';
+    h += '<div class="skpt">Skin (' + CFG.skins.length + ')</div>' + CFG.skins.map(function (s) {
+      return '<details class="skad" data-k="s' + esc(s.id) + '"' + (open["s" + s.id] ? " open" : "") + "><summary><span>" + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '</summary><div class="bd">' + FIELDS.skin.map(function (f) { return fld("skin", s.id, f, s); }).join("") + (s.id === "default" ? "" : palForm(s, "light") + palForm(s, "dark") + '<button type="button" class="btn btn-danger" data-ad="delskin" data-id="' + esc(s.id) + '">Hapus skin</button>') + "</div></details>";
+    }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-ad="addskin">+ Skin baru</button>';
+    h += '<div class="skpt">Misi (' + CFG.missions.length + ')</div>' + CFG.missions.map(function (m) {
+      return '<details class="skad" data-k="m' + esc(m.id) + '"' + (open["m" + m.id] ? " open" : "") + "><summary><span>" + esc(m.icon) + " " + esc(m.title) + '</span><span class="tag" style="flex:none">' + (m.active ? "aktif" : "mati") + '</span></summary><div class="bd">' + FIELDS.mission.map(function (f) { return fld("mission", m.id, f, m); }).join("") + '<button type="button" class="btn btn-danger" data-ad="delmis" data-id="' + esc(m.id) + '">Hapus misi</button></div></details>';
+    }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-ad="addmis">+ Misi baru</button>';
+    h += '<div class="card"><h3>Cadangan &amp; reset</h3><div class="skrow"><button type="button" class="btn btn-line" data-ad="export">Ekspor JSON</button><button type="button" class="btn btn-line" data-ad="import">Impor JSON</button><button type="button" class="btn btn-danger" data-ad="reset">Reset ke bawaan</button></div><textarea class="input" id="skJson" placeholder="Tempel JSON konfigurasi di sini lalu tekan Impor" spellcheck="false"></textarea></div>';
+    el.innerHTML = h;
+  }
+  function adminInput(e) {
+    var t = e.target, f = t.dataset && t.dataset.f; if (!f) return; var p = f.split("|"), kind = p[0], id = p[1], key = p[2];
+    var val = t.type === "checkbox" ? t.checked : t.type === "number" ? Math.max(1, Math.min(9999, Math.floor(+t.value) || 1)) : t.value;
+    if (kind === "pal") { var s = skinOf(id), q = key.split("."); if (s) s[q[0]][q[1]] = val; }
+    else { var o = (kind === "skin" ? skinOf(id) : CFG.missions.filter(function (m) { return m.id === id; })[0]); if (!o) return; o[key] = val; if (kind === "skin" && key === "name" || key === "title") { var sm = t.closest("details").querySelector("summary span"); if (sm) sm.textContent = (kind === "skin" ? o.emoji + " " + o.name : o.icon + " " + o.title); } }
+    saveCfg(); if (e.type === "change") { applySkin(); renderAll(); if (kind === "mission" || key === "rarity" || key === "emoji" || key === "name") renderAdmin(); }
+  }
+  function adminClick(b) {
+    var a = b.dataset.ad, id = b.dataset.id;
+    if (a === "pub") return publish();
+    if (a === "allme") { ST.all = !ST.all; saveST(); renderAdmin(); renderAll(); return showToast(ST.all ? "Semua skin terbuka untuk akunmu (tes)." : "Skin kembali terkunci."); }
+    if (a === "addskin") { var base = skinOf("sakura") || CFG.skins[1] || CFG.skins[0]; CFG.skins.push({ id: "s_" + Date.now().toString(36), name: "Skin baru", emoji: "🎨", rarity: "common", desc: "", free: false, light: Object.assign({}, base.light), dark: Object.assign({}, base.dark) }); }
+    else if (a === "addmis") CFG.missions.push({ id: "m_" + Date.now().toString(36), title: "Misi baru", desc: "", icon: "🎯", metric: "days", target: 5, reward: (CFG.skins[1] || CFG.skins[0]).id, active: true });
+    else if (a === "delskin") { if (!confirm("Hapus skin ini?")) return; CFG.skins = CFG.skins.filter(function (s) { return s.id !== id; }); if (ST && ST.equipped === id) ST.equipped = "default"; }
+    else if (a === "delmis") { if (!confirm("Hapus misi ini?")) return; CFG.missions = CFG.missions.filter(function (m) { return m.id !== id; }); }
+    else if (a === "reset") { if (!confirm("Kembalikan semua skin dan misi ke bawaan?")) return; CFG = defCfg(); }
+    else if (a === "export") { $$("skJson").value = JSON.stringify(CFG, null, 1); return; }
+    else if (a === "import") { var c = null; try { c = clean(JSON.parse($$("skJson").value)); } catch (e) {} if (!c) return showToast("JSON tidak valid.", true); CFG = c; showToast("Konfigurasi diimpor."); }
+    saveCfg(); applySkin(); renderAdmin(); renderAll();
+  }
+  async function publish() {
+    var d = await sapi("/api/skins/config", { config: CFG });
+    showToast(d ? "Dipublikasikan ke semua pengguna ✅" : "Server belum mendukung skin. Tersimpan di perangkat ini saja.", !d);
+  }
+
+  /* ---------- sinkron server (opsional) ---------- */
+  var srvOK = true;
+  async function sapi(path, body) {
+    if (!srvOK) return null;
+    try {
+      var r = await apiCall(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+      if (r.status === 404 || r.status === 405 || r.status === 501) { srvOK = false; return null; }
+      var d = await r.json().catch(function () { return null; }); return r.ok && d && d.ok !== false ? d : null;
+    } catch (e) { return null; }
+  }
+  async function pull() {
+    var c = await sapi("/api/skins/config"), cc = c && clean(c.config); if (cc) { CFG = cc; saveCfg(); }
+    var m = await sapi("/api/skins/me"), s = m && m.state; if (s && ST) {
+      var u = function (a, b) { return Array.from(new Set((a || []).concat(b || []))); };
+      ST.unlocked = u(ST.unlocked, s.unlocked); ST.claimed = u(ST.claimed, s.claimed); ST.notified = u(ST.notified, s.notified); ST.days = u(ST.days, s.days).sort().slice(-400);
+      Object.keys(ST.c).forEach(function (k) { ST.c[k] = Math.max(ST.c[k] || 0, (s.c || {})[k] || 0); }); ST.best = Math.max(ST.best, s.best || 0);
+      if (s.t > ST.t && s.equipped) ST.equipped = s.equipped; saveST();
+    }
+    applySkin(); check(); renderAll();
+  }
+
+  /* ---------- pasang UI ---------- */
+  function mount() {
+    var row = document.createElement("button"); row.type = "button"; row.className = "menu-row"; row.id = "rowSkin";
+    row.innerHTML = '<span class="mi">🎁</span><span class="mt"><b>Koleksi Skin<span class="newtag hidden" id="skDot"></span></b><small>Buka skin keren lewat misi</small></span><svg class="i chev"><use href="#i-chev"/></svg>';
+    var anchor = document.querySelector('.menu-row[data-sub="tampilan"]'); if (anchor) anchor.after(row); else return;
+    row.addEventListener("click", function () { window.openSub("skin"); });
+    var pane = document.createElement("div"); pane.className = "subpane hidden"; pane.dataset.sub = "skin";
+    pane.innerHTML = '<div class="seg" id="skTabs"><button type="button" class="active" data-t="col">Koleksi</button><button type="button" data-t="mis">Misi<span id="skMisDot"></span></button></div><div class="skgrid" id="skCol"></div><div class="skmis hidden" id="skMis"></div><p class="page-sub" style="font-size:12.5px">Skin yang dipakai menggantikan warna aksen. Pilih <b>Klasik</b> untuk kembali memakai warna aksenmu sendiri.</p>';
+    $$("setSub").appendChild(pane);
+    if (typeof SUB_TITLES !== "undefined") SUB_TITLES.skin = "Koleksi Skin";
+    var _o = window.openSub; window.openSub = function (n) { if (n === "skin") { loadST(); } _o(n); if (n === "skin") renderAll(); };
+    var sh = document.createElement("div"); sh.id = "skSheet"; sh.className = "modal-bg hidden"; sh.innerHTML = '<div class="modal"></div>'; document.body.appendChild(sh);
+    sh.addEventListener("click", function (e) { if (e.target === sh) sh.classList.add("hidden"); });
+    // admin
+    var tabs = $$("adTabs"), view = $$("view-admin");
+    if (tabs && view) {
+      var tb = document.createElement("button"); tb.type = "button"; tb.dataset.tab = "skin"; tb.textContent = "Skin"; tabs.appendChild(tb);
+      var ap = document.createElement("div"); ap.className = "adpane hidden"; ap.dataset.pane = "skin"; ap.id = "skAdmin"; view.appendChild(ap);
+      var _s = window.setAdTab;
+      window.setAdTab = function (t) {
+        if (t !== "skin") return _s(t);
+        adTab = "skin"; try { LS.setItem("s5_adtab", "skin"); } catch (e) {}
+        document.querySelectorAll("#adTabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === "skin"); });
+        document.querySelectorAll(".adpane").forEach(function (p) { p.classList.toggle("hidden", p.dataset.pane !== "skin"); });
+        loadST(); renderAdmin();
+      };
+      ap.addEventListener("input", adminInput); ap.addEventListener("change", adminInput);
+      ap.addEventListener("click", function (e) { var b = e.target.closest("[data-ad]"); if (b) adminClick(b); });
+    }
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sk]"), t = e.target.closest("#skTabs [data-t]");
+      if (t) { document.querySelectorAll("#skTabs button").forEach(function (x) { x.classList.toggle("active", x === t); }); $$("skCol").classList.toggle("hidden", t.dataset.t !== "col"); $$("skMis").classList.toggle("hidden", t.dataset.t !== "mis"); return; }
+      if (!b) return; var a = b.dataset.sk, id = b.dataset.id;
+      if (a === "open") openSheet(id); else if (a === "equip") { equip(id); $$("skSheet").classList.add("hidden"); } else if (a === "claim") claim(id); else if (a === "close") $$("skSheet").classList.add("hidden");
+      if (a === "close") curSheet = "";
+    });
+  }
+
+  /* ---------- pelacak aktivitas (tanpa mengubah kode aplikasi) ---------- */
+  var EV = { "/api/forum/send": "forum", "/api/groupchat/send": "gchat", "/api/profile/avatar": "avatar", "/api/forum/react": "reacts" };
+  var _fetch = window.fetch.bind(window);
+  window.fetch = async function (input, init) {
+    var res = await _fetch(input, init);
+    try {
+      var url = typeof input === "string" ? input : (input && input.url) || "", m = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+      if (m === "POST" && res.ok && url.indexOf(API) === 0) { var ev = EV[url.slice(API.length).split("?")[0]]; if (ev) res.clone().json().then(function (d) { if (!d || d.ok !== false) track(ev); }).catch(function () { track(ev); }); }
+    } catch (e) {}
+    return res;
+  };
+  var _xo = XMLHttpRequest.prototype.open, _xs = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (m, u) { this._skM = m; this._skU = u; return _xo.apply(this, arguments); };
+  XMLHttpRequest.prototype.send = function () {
+    var x = this; x.addEventListener("loadend", function () {
+      try { if (String(x._skM).toUpperCase() === "POST" && String(x._skU).indexOf("/api/upload") > -1 && x.status >= 200 && x.status < 300) { var ok = true; try { ok = JSON.parse(x.responseText).ok !== false; } catch (e) {} if (ok) track("uploads"); } } catch (e) {}
+    });
+    return _xs.apply(this, arguments);
+  };
+  document.addEventListener("click", function (e) { var b = e.target.closest(".donebtn"); if (b) track("tasks", b.dataset.done || String(Date.now())); }, true);
+
+  /* ---------- mulai ---------- */
+  function boot() {
+    mount(); loadST(); applySkin();
+    var SYN = "";
+    setInterval(function () {
+      if (who() !== STU) { loadST(); applySkin(); renderAll(); }
+      var cu = ""; try { cu = String(currentUser || "").toLowerCase(); } catch (e) {}
+      if (cu && cu !== SYN) { SYN = cu; try { LS.setItem("s5_sk_last", cu); } catch (e) {} loadST(); touchDay(); pull(); }
+    }, 1200);
+    setInterval(function () { if (ST) touchDay(); }, 300000);
+    if (window.matchMedia) matchMedia("(prefers-color-scheme:dark)").addEventListener("change", function () { applySkin(); renderAll(); });
+    if (document.documentElement.dataset.skin !== undefined) renderAll();
+  }
+  window.StudySkin = { track: track, state: function () { return ST; }, config: function () { return CFG; }, equip: equip, claim: claim, apply: applySkin };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
 </body>
 </html>
