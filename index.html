@@ -8987,14 +8987,14 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     el.innerHTML = CFG.skins.map(function (s) {
       var ok = unl(s.id), on = ST.equipped === s.id, ms = misFor(s.id)[0];
       var st = on ? "✓ Sedang dipakai" : ok ? "Ketuk untuk memakai" : ms ? "🔒 " + ms.title : "🔒 Segera hadir";
-      return '<button type="button" class="skc' + (on ? " on" : "") + (ok ? "" : " lock") + '" data-sk="open" data-id="' + esc(s.id) + '">' + (ok ? "" : '<span class="sklk">🔒</span>') + mock(isDark() ? s.dark : s.light, s.emoji) + '<span class="skn">' + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '<span class="sks">' + esc(st) + "</span></button>";
+      return '<button type="button" class="skc' + (on ? " on" : "") + (ok ? "" : " lock") + '" data-sk="open" data-skid="' + esc(s.id) + '">' + (ok ? "" : '<span class="sklk">🔒</span>') + mock(isDark() ? s.dark : s.light, s.emoji) + '<span class="skn">' + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '<span class="sks">' + esc(st) + "</span></button>";
     }).join("");
   }
   function renderMis() {
     var el = $$("skMis"); if (!el || !ST) return; var list = CFG.missions.filter(function (m) { return m.active; });
     el.innerHTML = list.length ? list.map(function (m) {
       var v = Math.min(metric(m.metric), m.target), done = ST.claimed.indexOf(m.id) > -1, rd = skinOf(m.reward);
-      var btn = done ? '<span class="tag">Selesai ✓</span>' : ready(m) ? '<button type="button" class="btn btn-primary" data-sk="claim" data-id="' + esc(m.id) + '">Klaim</button>' : '<span class="tag">' + v + "/" + m.target + "</span>";
+      var btn = done ? '<span class="tag">Selesai ✓</span>' : ready(m) ? '<button type="button" class="btn btn-primary" data-sk="claim" data-skid="' + esc(m.id) + '">Klaim</button>' : '<span class="tag">' + v + "/" + m.target + "</span>";
       return '<div class="skmi"><div class="ic">' + esc(m.icon) + '</div><div class="tx"><b>' + esc(m.title) + "</b><small>" + esc(m.desc) + (rd ? " · Hadiah: " + esc(rd.emoji + " " + rd.name) : "") + "</small>" + bar(v, m.target) + "</div>" + btn + "</div>";
     }).join("") : '<p class="page-sub">Belum ada misi aktif.</p>';
   }
@@ -9005,8 +9005,8 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     h += "<h3>" + esc(s.emoji) + " " + esc(s.name) + " " + rar(s) + '</h3><p class="page-sub" style="margin:6px 0 0">' + esc(s.desc) + "</p>";
     h += '<div class="skprev"><div>' + big(s.light, s.emoji) + "<small>Terang</small></div><div>" + big(s.dark, s.emoji) + "<small>Gelap</small></div></div>";
     if (!ok) {
-      var ms = misFor(id); h += ms.length ? ms.map(function (m) { var v = Math.min(metric(m.metric), m.target); return '<div class="skmi" style="margin-bottom:10px"><div class="ic">' + esc(m.icon) + '</div><div class="tx"><b>' + esc(m.title) + "</b><small>" + esc(m.desc) + "</small>" + bar(v, m.target) + "</div><span class=\"tag\">" + v + "/" + m.target + "</span></div>" + (ready(m) ? '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="claim" data-id="' + esc(m.id) + '">Klaim hadiah</button>' : ""); }).join("") : '<p class="page-sub">Belum ada misi untuk skin ini. Tunggu update dari admin ya.</p>';
-    } else h += on ? (id === "default" ? "" : '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:8px" data-sk="equip" data-id="default">Lepas skin (kembali Klasik)</button>') : '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="equip" data-id="' + esc(id) + '">Pakai skin ini</button>';
+      var ms = misFor(id); h += ms.length ? ms.map(function (m) { var v = Math.min(metric(m.metric), m.target); return '<div class="skmi" style="margin-bottom:10px"><div class="ic">' + esc(m.icon) + '</div><div class="tx"><b>' + esc(m.title) + "</b><small>" + esc(m.desc) + "</small>" + bar(v, m.target) + "</div><span class=\"tag\">" + v + "/" + m.target + "</span></div>" + (ready(m) ? '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="claim" data-skid="' + esc(m.id) + '">Klaim hadiah</button>' : ""); }).join("") : '<p class="page-sub">Belum ada misi untuk skin ini. Tunggu update dari admin ya.</p>';
+    } else h += on ? (id === "default" ? "" : '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:8px" data-sk="equip" data-skid="default">Lepas skin (kembali Klasik)</button>') : '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="equip" data-skid="' + esc(id) + '">Pakai skin ini</button>';
     h += '<button type="button" class="btn btn-line" style="width:100%" data-sk="close">Tutup</button>';
     sh.querySelector(".modal").innerHTML = h; sh.classList.remove("hidden");
   }
@@ -9017,7 +9017,7 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     mission: [["title", "Judul", "t"], ["icon", "Ikon (emoji)", "t"], ["desc", "Deskripsi", "t"], ["metric", "Syarat", "m"], ["target", "Target", "n"], ["reward", "Hadiah skin", "s"], ["active", "Misi aktif", "c"]]
   };
   var fld = function (kind, id, f, o) {
-    var k = f[0], v = o[k], d = ' data-f="' + kind + "|" + id + "|" + k + '"';
+    var k = f[0], v = o[k], d = ' data-skf="' + kind + "|" + id + "|" + k + '"';
     if (f[2] === "c") return '<label class="skchk"><input type="checkbox"' + d + (v ? " checked" : "") + "> " + f[1] + "</label>";
     var inp;
     if (f[2] === "r" || f[2] === "m" || f[2] === "s" || f[2] === "x" || f[2] === "o") {
@@ -9026,37 +9026,37 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     } else inp = '<input class="input" ' + (f[2] === "n" ? 'type="number" min="1" max="9999"' : 'type="text" maxlength="120"') + d + ' value="' + esc(v) + '">';
     return '<div class="field"><label>' + f[1] + "</label>" + inp + "</div>";
   };
-  var palForm = function (s, mode) { return '<div class="skpt">Warna ' + (mode === "light" ? "terang" : "gelap") + '</div><div class="skpal">' + PKEYS.map(function (k) { return "<div><label>" + k[1] + '</label><input type="color" data-f="pal|' + esc(s.id) + "|" + mode + "." + k[0] + '" value="' + s[mode][k[0]] + '"></div>'; }).join("") + "</div>"; };
+  var palForm = function (s, mode) { return '<div class="skpt">Warna ' + (mode === "light" ? "terang" : "gelap") + '</div><div class="skpal">' + PKEYS.map(function (k) { return "<div><label>" + k[1] + '</label><input type="color" data-skf="pal|' + esc(s.id) + "|" + mode + "." + k[0] + '" value="' + s[mode][k[0]] + '"></div>'; }).join("") + "</div>"; };
   function renderAdmin() {
     var el = $$("skAdmin"); if (!el) return;
-    var open = {}; el.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.k] = 1; });
+    var open = {}; el.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.skk] = 1; });
     var h = '<div class="card"><h3>Koleksi skin &amp; misi</h3><p class="page-sub" style="margin:0">Ubah skin dan misi di bawah. Perubahan langsung tersimpan di perangkat ini. Tekan <b>Publikasikan</b> agar semua pengguna ikut menerimanya.</p></div>';
-    h += '<div class="skrow"><button type="button" class="btn btn-primary" data-ad="pub">Publikasikan ke semua</button><button type="button" class="btn btn-line" data-ad="dl">Unduh JSON</button><button type="button" class="btn btn-line" data-ad="drop">Buang draf</button><button type="button" class="btn btn-soft" data-ad="allme">' + (ST && ST.all ? "Kunci lagi skin saya" : "Buka semua skin (tes)") + '</button></div>';
+    h += '<div class="skrow"><button type="button" class="btn btn-primary" data-skad="pub">Publikasikan ke semua</button><button type="button" class="btn btn-line" data-skad="dl">Unduh JSON</button><button type="button" class="btn btn-line" data-skad="drop">Buang draf</button><button type="button" class="btn btn-soft" data-skad="allme">' + (ST && ST.all ? "Kunci lagi skin saya" : "Buka semua skin (tes)") + '</button></div>';
     h += '<div class="skpt">Skin (' + CFG.skins.length + ')</div>' + CFG.skins.map(function (s) {
-      return '<details class="skad" data-k="s' + esc(s.id) + '"' + (open["s" + s.id] ? " open" : "") + "><summary><span>" + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '</summary><div class="bd">' + FIELDS.skin.map(function (f) { return fld("skin", s.id, f, s); }).join("") + (s.id === "default" ? "" : palForm(s, "light") + palForm(s, "dark") + '<button type="button" class="btn btn-danger" data-ad="delskin" data-id="' + esc(s.id) + '">Hapus skin</button>') + "</div></details>";
-    }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-ad="addskin">+ Skin baru</button>';
+      return '<details class="skad" data-skk="s' + esc(s.id) + '"' + (open["s" + s.id] ? " open" : "") + "><summary><span>" + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '</summary><div class="bd">' + FIELDS.skin.map(function (f) { return fld("skin", s.id, f, s); }).join("") + (s.id === "default" ? "" : palForm(s, "light") + palForm(s, "dark") + '<button type="button" class="btn btn-danger" data-skad="delskin" data-skid="' + esc(s.id) + '">Hapus skin</button>') + "</div></details>";
+    }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-skad="addskin">+ Skin baru</button>';
     h += '<div class="skpt">Misi (' + CFG.missions.length + ')</div>' + CFG.missions.map(function (m) {
-      return '<details class="skad" data-k="m' + esc(m.id) + '"' + (open["m" + m.id] ? " open" : "") + "><summary><span>" + esc(m.icon) + " " + esc(m.title) + '</span><span class="tag" style="flex:none">' + (m.active ? "aktif" : "mati") + '</span></summary><div class="bd">' + FIELDS.mission.map(function (f) { return fld("mission", m.id, f, m); }).join("") + '<button type="button" class="btn btn-danger" data-ad="delmis" data-id="' + esc(m.id) + '">Hapus misi</button></div></details>';
-    }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-ad="addmis">+ Misi baru</button>';
+      return '<details class="skad" data-skk="m' + esc(m.id) + '"' + (open["m" + m.id] ? " open" : "") + "><summary><span>" + esc(m.icon) + " " + esc(m.title) + '</span><span class="tag" style="flex:none">' + (m.active ? "aktif" : "mati") + '</span></summary><div class="bd">' + FIELDS.mission.map(function (f) { return fld("mission", m.id, f, m); }).join("") + '<button type="button" class="btn btn-danger" data-skad="delmis" data-skid="' + esc(m.id) + '">Hapus misi</button></div></details>';
+    }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-skad="addmis">+ Misi baru</button>';
     var g = ghGet();
     h += '<div class="card"><h3>Publikasi lewat GitHub</h3><p class="page-sub" style="margin:0 0 10px;font-size:13px">Perubahan di atas adalah <b>draf</b> yang hanya terlihat olehmu. Tekan <b>Publikasikan</b> agar file <code>skins-config.json</code> di repo GitHub-mu diperbarui, lalu semua pengguna menerimanya. Token cukup <i>fine-grained</i> untuk repo ini saja dengan izin <i>Contents: Read and write</i>. Token hanya tersimpan di browser ini.</p>'
-      + '<div class="field"><label>Repo (pemilik/nama)</label><input class="input" data-g="repo" value="' + esc(g.repo || guessRepo()) + '" placeholder="username/study-hub" autocapitalize="none"></div>'
-      + '<div class="field"><label>Branch</label><input class="input" data-g="branch" value="' + esc(g.branch || "main") + '" autocapitalize="none"></div>'
-      + '<div class="field"><label>Nama file</label><input class="input" data-g="path" value="' + esc(g.path || "skins-config.json") + '" autocapitalize="none"></div>'
-      + '<div class="field"><label>Token GitHub</label><input class="input" type="password" data-g="token" value="" autocomplete="off" placeholder="' + (g.token ? "Tersimpan di browser ini (ketik untuk mengganti)" : "github_pat_...") + '"></div></div>';
-    h += '<div class="card"><h3>Cadangan &amp; reset</h3><div class="skrow"><button type="button" class="btn btn-line" data-ad="export">Ekspor JSON</button><button type="button" class="btn btn-line" data-ad="import">Impor JSON</button><button type="button" class="btn btn-danger" data-ad="reset">Reset ke bawaan</button></div><textarea class="input" id="skJson" placeholder="Tempel JSON konfigurasi di sini lalu tekan Impor" spellcheck="false"></textarea></div>';
+      + '<div class="field"><label>Repo (pemilik/nama)</label><input class="input" data-skg="repo" value="' + esc(g.repo || guessRepo()) + '" placeholder="username/study-hub" autocapitalize="none"></div>'
+      + '<div class="field"><label>Branch</label><input class="input" data-skg="branch" value="' + esc(g.branch || "main") + '" autocapitalize="none"></div>'
+      + '<div class="field"><label>Nama file</label><input class="input" data-skg="path" value="' + esc(g.path || "skins-config.json") + '" autocapitalize="none"></div>'
+      + '<div class="field"><label>Token GitHub</label><input class="input" type="password" data-skg="token" value="" autocomplete="off" placeholder="' + (g.token ? "Tersimpan di browser ini (ketik untuk mengganti)" : "github_pat_...") + '"></div></div>';
+    h += '<div class="card"><h3>Cadangan &amp; reset</h3><div class="skrow"><button type="button" class="btn btn-line" data-skad="export">Ekspor JSON</button><button type="button" class="btn btn-line" data-skad="import">Impor JSON</button><button type="button" class="btn btn-danger" data-skad="reset">Reset ke bawaan</button></div><textarea class="input" id="skJson" placeholder="Tempel JSON konfigurasi di sini lalu tekan Impor" spellcheck="false"></textarea></div>';
     el.innerHTML = h;
   }
   function adminInput(e) {
-    var t = e.target; if (t.dataset && t.dataset.g) { if (e.type !== "change") return; var gg = ghGet(); if (t.dataset.g === "token" && !t.value.trim()) return; gg[t.dataset.g] = t.value.trim(); try { LS.setItem("s5_sk_gh", JSON.stringify(gg)); } catch (x) {} return; }
-    var f = t.dataset && t.dataset.f; if (!f) return; var p = f.split("|"), kind = p[0], id = p[1], key = p[2];
+    var t = e.target; if (t.dataset && t.dataset.skg) { if (e.type !== "change") return; var gg = ghGet(); if (t.dataset.skg === "token" && !t.value.trim()) return; if (t.dataset.skg === "repo") t.value = normRepo(t.value); gg[t.dataset.skg] = t.value.trim(); try { LS.setItem("s5_sk_gh", JSON.stringify(gg)); } catch (x) {} return; }
+    var f = t.dataset && t.dataset.skf; if (!f) return; var p = f.split("|"), kind = p[0], id = p[1], key = p[2];
     var val = t.type === "checkbox" ? t.checked : t.type === "number" ? Math.max(1, Math.min(9999, Math.floor(+t.value) || 1)) : t.value;
     if (kind === "pal") { var s = skinOf(id), q = key.split("."); if (s) s[q[0]][q[1]] = val; }
     else { var o = (kind === "skin" ? skinOf(id) : CFG.missions.filter(function (m) { return m.id === id; })[0]); if (!o) return; o[key] = val; if (kind === "skin" && key === "name" || key === "title") { var sm = t.closest("details").querySelector("summary span"); if (sm) sm.textContent = (kind === "skin" ? o.emoji + " " + o.name : o.icon + " " + o.title); } }
     saveCfg(); if (e.type === "change") { applySkin(); renderAll(); if (kind === "mission" || key === "rarity" || key === "emoji" || key === "name") renderAdmin(); }
   }
   function adminClick(b) {
-    var a = b.dataset.ad, id = b.dataset.id;
+    var a = b.dataset.skad, id = b.dataset.skid;
     if (a === "pub") return publish();
     if (a === "dl") return download();
     if (a === "drop") { if (!confirm("Buang draf dan kembali ke versi yang dipublikasikan?")) return; try { LS.removeItem("s5_sk_draft"); } catch (e) {} pickCfg(); applySkin(); renderAdmin(); renderAll(); return showToast("Draf dibuang."); }
@@ -9070,19 +9070,31 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     else if (a === "import") { var c = null; try { c = clean(JSON.parse($$("skJson").value)); } catch (e) {} if (!c) return showToast("JSON tidak valid.", true); CFG = c; showToast("Konfigurasi diimpor."); }
     saveCfg(); applySkin(); renderAdmin(); renderAll();
   }
+  function normRepo(v) {
+    v = String(v || "").trim().replace(/^https?:\/\//i, "").replace(/^(www\.)?github\.com\//i, "").replace(/^\/+/, "");
+    var p = v.split("/").filter(Boolean); if (p.length < 2) return p.join("/");
+    return p[0] + "/" + p[1].replace(/\.git$/i, "");
+  }
+  function ghErr(status, msg) {
+    if (status === 401) return "token ditolak (salah salin atau kedaluwarsa)";
+    if (status === 403) return "token tidak punya izin. Ubah Contents jadi Read and write";
+    if (status === 404) return "repo, branch, atau nama file tidak ditemukan, atau token belum diberi akses ke repo ini";
+    return msg || "GitHub " + status;
+  }
   var ghGet = function () { return jget("s5_sk_gh") || {}; };
   function guessRepo() { var h = location.hostname.match(/^([^.]+)\.github\.io$/i), seg = location.pathname.split("/")[1]; return h && seg ? h[1] + "/" + seg : ""; }
   async function publish() {
-    var g = ghGet(), repo = (g.repo || guessRepo()).trim(), path = (g.path || "skins-config.json").trim(), br = (g.branch || "main").trim();
-    if (!repo || !g.token) return showToast("Isi repo dan token GitHub dulu di kartu Publikasi.", true);
+    var g = ghGet(), repo = normRepo(g.repo || guessRepo()), path = (g.path || "skins-config.json").trim(), br = (g.branch || "main").trim();
+    if (!g.token) return showToast("Isi token GitHub dulu di kartu Publikasi.", true);
+    if (repo.split("/").length !== 2 || !repo.split("/")[1]) return showToast("Format repo harus pemilik/nama, contoh: budi123/study-hub", true);
     var json = JSON.stringify(CFG, null, 1), url = "https://api.github.com/repos/" + repo + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
     var H = { Authorization: "Bearer " + g.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
     try {
       var sha, r = await fetch(url + "?ref=" + encodeURIComponent(br), { headers: H });
-      if (r.ok) sha = (await r.json()).sha; else if (r.status !== 404) throw new Error(r.status === 401 ? "token ditolak" : "GitHub " + r.status);
+      if (r.ok) sha = (await r.json()).sha; else if (r.status !== 404) throw new Error(ghErr(r.status));
       var body = { message: "Update skin & misi Study Hub", content: btoa(unescape(encodeURIComponent(json))), branch: br }; if (sha) body.sha = sha;
       var w = await fetch(url, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, H), body: JSON.stringify(body) });
-      if (!w.ok) { var er = await w.json().catch(function () { return {}; }); throw new Error(er.message || "GitHub " + w.status); }
+      if (!w.ok) { var er = await w.json().catch(function () { return {}; }); throw new Error(ghErr(w.status, er.message)); }
       PUB = clean(JSON.parse(json)); try { LS.setItem("s5_sk_pub", JSON.stringify(PUB)); } catch (e) {}
       showToast("Terkirim ke GitHub ✅ Pengguna menerimanya dalam 1–2 menit.");
     } catch (e) { showToast("Gagal publikasi: " + e.message, true); }
@@ -9120,7 +9132,7 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     var anchor = document.querySelector('.menu-row[data-sub="tampilan"]'); if (anchor) anchor.after(row); else return;
     row.addEventListener("click", function () { window.openSub("skin"); });
     var pane = document.createElement("div"); pane.className = "subpane hidden"; pane.dataset.sub = "skin";
-    pane.innerHTML = '<div class="seg" id="skTabs"><button type="button" class="active" data-t="col">Koleksi</button><button type="button" data-t="mis">Misi<span id="skMisDot"></span></button></div><div class="skgrid" id="skCol"></div><div class="skmis hidden" id="skMis"></div><p class="page-sub" style="font-size:12.5px">Skin yang dipakai menggantikan warna aksen. Pilih <b>Klasik</b> untuk kembali memakai warna aksenmu sendiri.</p>';
+    pane.innerHTML = '<div class="seg" id="skTabs"><button type="button" class="active" data-skt="col">Koleksi</button><button type="button" data-skt="mis">Misi<span id="skMisDot"></span></button></div><div class="skgrid" id="skCol"></div><div class="skmis hidden" id="skMis"></div><p class="page-sub" style="font-size:12.5px">Skin yang dipakai menggantikan warna aksen. Pilih <b>Klasik</b> untuk kembali memakai warna aksenmu sendiri.</p>';
     $$("setSub").appendChild(pane);
     if (typeof SUB_TITLES !== "undefined") SUB_TITLES.skin = "Koleksi Skin";
     var _o = window.openSub; window.openSub = function (n) { if (n === "skin") { loadST(); } _o(n); if (n === "skin") renderAll(); };
@@ -9140,12 +9152,12 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
         loadST(); renderAdmin();
       };
       ap.addEventListener("input", adminInput); ap.addEventListener("change", adminInput);
-      ap.addEventListener("click", function (e) { var b = e.target.closest("[data-ad]"); if (b) adminClick(b); });
+      ap.addEventListener("click", function (e) { var b = e.target.closest("[data-skad]"); if (b) adminClick(b); });
     }
     document.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-sk]"), t = e.target.closest("#skTabs [data-t]");
-      if (t) { document.querySelectorAll("#skTabs button").forEach(function (x) { x.classList.toggle("active", x === t); }); $$("skCol").classList.toggle("hidden", t.dataset.t !== "col"); $$("skMis").classList.toggle("hidden", t.dataset.t !== "mis"); return; }
-      if (!b) return; var a = b.dataset.sk, id = b.dataset.id;
+      var b = e.target.closest("[data-sk]"), t = e.target.closest("#skTabs [data-skt]");
+      if (t) { document.querySelectorAll("#skTabs button").forEach(function (x) { x.classList.toggle("active", x === t); }); $$("skCol").classList.toggle("hidden", t.dataset.skt !== "col"); $$("skMis").classList.toggle("hidden", t.dataset.skt !== "mis"); return; }
+      if (!b) return; var a = b.dataset.sk, id = b.dataset.skid;
       if (a === "open") openSheet(id); else if (a === "equip") { equip(id); $$("skSheet").classList.add("hidden"); } else if (a === "claim") claim(id); else if (a === "close") $$("skSheet").classList.add("hidden");
       if (a === "close") curSheet = "";
     });
