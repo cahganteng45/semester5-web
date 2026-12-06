@@ -8712,7 +8712,6 @@ if (_kmkLogout) logout = function () { kmkData = null; kmkLoaded = false; kmkDra
 </script>
 <style id="skin-css">
 /* ===== KOLEKSI SKIN & MISI ===== */
-html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 70%);background-attachment:fixed}
 .skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
 @media(min-width:640px){.skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .skc{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-m);transition:transform .15s}
@@ -8721,6 +8720,7 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
 .skc.lock .skm{filter:grayscale(.85) brightness(.92)}
 .sklk{position:absolute;right:16px;top:16px;font-size:16px}
 .skm{height:78px;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden;position:relative}
+.skm em{position:absolute;right:6px;top:3px;font-style:normal;font-size:30px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .skm i{display:block;height:8px;width:42%;border-radius:4px}
 .skm div{flex:1;border:1px solid;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
 .skm div b{display:block;height:5px;width:80%;border-radius:3px}
@@ -8737,6 +8737,11 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
 .skbar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
 .skbar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
 .skprev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.skbig{height:150px;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.skbig .h{position:relative;border-radius:10px;padding:7px 9px;overflow:hidden}
+.skbig .h small{display:block;font-size:8px;opacity:.85}.skbig .h b{font-size:17px;line-height:1.1}
+.skbig .h em{position:absolute;right:4px;bottom:-6px;font-style:normal;font-size:40px;opacity:.35;transform:rotate(-12deg)}
+.skbig .c{border:1px solid;border-radius:8px;padding:5px 8px;font-size:9.5px}.skbig .c b{display:block;font-size:10.5px}
 .skprev .skm{height:96px}.skprev small{display:block;text-align:center;font-size:11px;color:var(--mute);margin-top:4px}
 #skSheet .modal{max-width:420px;max-height:90vh;overflow-y:auto}
 #skSheet h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -8749,13 +8754,31 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
 .skad .input{padding:10px 12px;font-size:14px}
 .skchk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:10px}
 .skchk input{width:20px;height:20px;accent-color:var(--brand)}
-.skpal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-.skpal label{font-size:10.5px;text-align:center;color:var(--mute);display:block}
+.skpal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.skpal label{font-size:9.5px;text-align:center;color:var(--mute);display:block}
 .skpal input[type=color]{width:100%;height:34px;border:1.5px solid var(--line);border-radius:8px;padding:0;background:none;cursor:pointer}
 .skpt{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:8px 0 6px}
 .skrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .skrow .btn{padding:10px 14px;font-size:13px}
 #skJson{width:100%;min-height:110px;font:12px/1.4 ui-monospace,monospace}
+
+/* ===== TEMA SKIN: gradasi, banner beranda, kaca, glow, partikel ===== */
+#skFx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html[data-skin] body{background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 52%,var(--bg3) 100%) fixed}
+html[data-skin] .hero{position:relative;overflow:hidden;padding:18px 18px 20px;margin-bottom:18px;border-radius:var(--r-l);color:var(--on-brand);background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 16px 36px -16px color-mix(in srgb,var(--brand) 75%,transparent)}
+html[data-skin] .hero::after{content:var(--skin-emoji);position:absolute;right:58px;bottom:-22px;font-size:104px;line-height:1;opacity:.22;transform:rotate(-12deg);pointer-events:none}
+html[data-skin] .hero h1,html[data-skin] .hero .clock{color:var(--on-brand)}
+html[data-skin] .hero p,html[data-skin] .hero .clock small{color:var(--on-brand);opacity:.85}
+html[data-skin] .hero-av{box-shadow:0 0 0 2.5px color-mix(in srgb,var(--on-brand) 75%,transparent)}
+html[data-skin] .hero .strip .sgm{background:color-mix(in srgb,var(--on-brand) 30%,transparent)}
+html[data-skin] .hero .strip .sgm.done{background:var(--on-brand)}
+html[data-skin] .hero .strip .sgm.now{background:linear-gradient(90deg,var(--on-brand) var(--p,0%),color-mix(in srgb,var(--on-brand) 30%,transparent) var(--p,0%))}
+html[data-skin] .btn-primary,html[data-skin] .chip.active,html[data-skin] .fab,html[data-skin] .mfab{background-color:var(--brand);background-image:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--on-brand);border-color:transparent}
+html[data-skin] .page-title{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html[data-glass="1"] .card,html[data-glass="1"] .tcard,html[data-glass="1"] .mitem,html[data-glass="1"] .sch,html[data-glass="1"] .stat,html[data-glass="1"] .menu,html[data-glass="1"] .prof-row,html[data-glass="1"] .skc,html[data-glass="1"] .skmi,html[data-glass="1"] .skad{background:color-mix(in srgb,var(--surface) 68%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
+html[data-glass="1"] .nav{background:color-mix(in srgb,var(--surface) 76%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,html[data-glow="1"] .stat,html[data-glow="1"] .menu,html[data-glow="1"] .nav,html[data-glow="1"] .skc{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--brand) 16%,transparent),0 12px 30px -16px var(--brand)}
+@media (prefers-reduced-motion:reduce){#skFx{display:none}}
 </style>
 <script id="skin-js">
 (function () {
@@ -8763,48 +8786,64 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
   var LS = window.localStorage, $$ = function (id) { return document.getElementById(id); };
   var RAR = { common: ["Umum", "#8b93a1"], rare: ["Langka", "#2f7de1"], epic: ["Epik", "#9b4be0"], legend: ["Legendaris", "#e8930c"] };
   var METRICS = { days: "Hari aktif", streak: "Streak hari beruntun", msgs: "Pesan terkirim (forum + grup)", forum: "Pesan forum", gchat: "Pesan grup kelas", uploads: "Materi diupload", tasks: "Tugas diselesaikan", reacts: "Reaksi pesan", avatar: "Pasang foto profil", collected: "Skin terkoleksi" };
-  var PKEYS = [["bg", "Latar"], ["surface", "Kartu"], ["ink", "Teks"], ["mute", "Redup"], ["line", "Garis"], ["brand", "Aksen"], ["onBrand", "Teks aksen"]];
-  var VARS = { bg: "--bg", surface: "--surface", ink: "--ink", mute: "--mute", line: "--line", brand: "--brand", onBrand: "--on-brand" };
+  var PKEYS = [["bg", "Latar"], ["bg2", "Latar 2"], ["bg3", "Latar 3"], ["surface", "Kartu"], ["ink", "Teks"], ["mute", "Redup"], ["line", "Garis"], ["brand", "Aksen"], ["brand2", "Aksen 2"], ["onBrand", "Teks aksen"]];
+  var VARS = { bg: "--bg", bg2: "--bg2", bg3: "--bg3", surface: "--surface", ink: "--ink", mute: "--mute", line: "--line", brand: "--brand", brand2: "--brand2", onBrand: "--on-brand" };
+  var FXS = { "": "Tanpa efek", petals: "Kelopak / daun", snow: "Salju", bubbles: "Gelembung", embers: "Bara api", stars: "Bintang", sparkle: "Kilau" };
+  var FONTS = { "": "Bawaan", Fredoka: "Fredoka (bulat)", Outfit: "Outfit (modern)", Sora: "Sora (futuristik)", "Playfair Display": "Playfair (elegan)", Lora: "Lora (klasik)", "Space Grotesk": "Space Grotesk" };
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   /* ---------- katalog bawaan ---------- */
   var pal = function (a) { var o = {}; PKEYS.forEach(function (k, i) { o[k[0]] = a[i]; }); return o; };
+  // [id, nama, emoji, kelangkaan, deskripsi, efek, font, kaca, glow, terang[10], gelap[10]]
   var DEF_SKINS = [
-    ["sakura", "Sakura Pagi", "🌸", "common", "Pink lembut yang bikin semangat belajar.", ["#fff1f5", "#fffafc", "#3b1f2b", "#8a6577", "#f4d3df", "#d6336c", "#ffffff"], ["#1d0f16", "#2a1620", "#ffe8f0", "#c79ab0", "#3d2230", "#ff7eb0", "#2a0f1b"]],
-    ["mint", "Mint Segar", "🍃", "common", "Hijau mint yang adem di mata.", ["#eefaf4", "#fbfffd", "#12332a", "#5b8576", "#cfeadd", "#0f9d6e", "#ffffff"], ["#0d1a15", "#14261f", "#e3fff3", "#8bbfa9", "#1f3a30", "#3ee0a6", "#06251a"]],
-    ["ocean", "Samudra", "🌊", "rare", "Biru laut yang tenang dan fokus.", ["#eaf3ff", "#fbfdff", "#0b2447", "#55709a", "#cfe0f7", "#1d5fd0", "#ffffff"], ["#061226", "#0c1d3a", "#e6f0ff", "#8aa8d6", "#16305c", "#4da3ff", "#04152e"]],
-    ["sunset", "Senja Jingga", "🌇", "rare", "Hangat seperti langit sore.", ["#fff3e6", "#fffaf4", "#3a1d0b", "#946a4b", "#f7d9bd", "#e8590c", "#ffffff"], ["#1e1008", "#2b1a0f", "#ffeedd", "#d1a37c", "#43281a", "#ff9142", "#2b1204"]],
-    ["lavender", "Lavender Dream", "💜", "epic", "Ungu pastel penuh imajinasi.", ["#f3eeff", "#fcfaff", "#261a47", "#7a6aa8", "#ddd2f7", "#7c3aed", "#ffffff"], ["#130d24", "#1e1636", "#efe9ff", "#a999d6", "#2f2354", "#a78bfa", "#1b0f3a"]],
-    ["matcha", "Matcha Latte", "🍵", "epic", "Hijau tua yang kalem dan elegan.", ["#f1f3e6", "#fbfcf3", "#29321a", "#6d7a4b", "#dde3c3", "#5b7c1e", "#ffffff"], ["#12170a", "#1b2210", "#eef5d8", "#a3b57a", "#2b3519", "#a3c94b", "#172208"]],
-    ["neon", "Neon Cyber", "⚡", "legend", "Tampilan futuristik penuh energi.", ["#e9fbff", "#f9feff", "#002b36", "#3f7f8c", "#bfeaf2", "#0891b2", "#ffffff"], ["#05060f", "#0b0e24", "#e0f7ff", "#7aa7c7", "#1a2150", "#22d3ee", "#00121a"]],
-    ["gold", "Emas Prestise", "👑", "legend", "Khusus para kolektor sejati.", ["#fff8e1", "#fffdf5", "#3b2a00", "#8a6d1f", "#f1deaa", "#b8860b", "#ffffff"], ["#14100a", "#201a0f", "#fff3cf", "#cbb26a", "#3a2f14", "#ffd24a", "#2a1d00"]]
+    ["sakura", "Sakura Bloom", "🌸", "common", "Kelopak sakura berguguran di latar pink lembut.", "petals", "Fredoka", true, false,
+      ["#ffe3ee", "#ffd0e4", "#fff0f7", "#fff9fc", "#4a1530", "#9b5c78", "#f6c4da", "#d81b60", "#ec407a", "#ffffff"], ["#1b0a14", "#2b0f1f", "#160812", "#2b1522", "#ffe6f1", "#d79ab6", "#4a2236", "#ff5fa2", "#ff9ec7", "#2a0a18"]],
+    ["snow", "Salju Pertama", "❄️", "common", "Butiran salju turun pelan, biru es yang menenangkan.", "snow", "Outfit", true, false,
+      ["#e3f0ff", "#f2f8ff", "#dbe9fb", "#fbfdff", "#10294a", "#5b7699", "#c9dbf2", "#2563eb", "#3b8cf5", "#ffffff"], ["#070d1a", "#0e1c36", "#0a1426", "#101c33", "#e7f1ff", "#8fa9cf", "#1c2f52", "#6aa8ff", "#9fdcff", "#04122a"]],
+    ["ocean", "Samudra", "🌊", "rare", "Gelembung naik dari dasar laut biru toska.", "bubbles", "Outfit", true, false,
+      ["#d9f0ff", "#bfe4ff", "#eaf8ff", "#f7fcff", "#07335a", "#4b7ba3", "#b5d9f2", "#0a6fe0", "#0891b2", "#ffffff"], ["#03101f", "#052744", "#02172b", "#0a2038", "#e1f3ff", "#86b4d6", "#123b63", "#34a8ff", "#19d3da", "#021527"]],
+    ["sunset", "Senja Jingga", "🌇", "rare", "Gradasi jingga ke magenta dengan bara beterbangan.", "embers", "Outfit", true, false,
+      ["#ffe8d1", "#ffd0cf", "#ffe9f3", "#fffaf5", "#4a1d0a", "#a0603f", "#f6caa8", "#e8590c", "#e11d74", "#ffffff"], ["#1c0b08", "#34120f", "#1d0b19", "#2c1612", "#ffeadd", "#dba184", "#4d2a20", "#ff8a4c", "#ff5c93", "#2a0f06"]],
+    ["matcha", "Matcha Garden", "🍃", "rare", "Daun hijau melayang di taman yang tenang.", "petals", "Lora", false, false,
+      ["#e9f0d3", "#d9e8c0", "#f3f7e3", "#fbfdf2", "#1f2e10", "#61774a", "#cddcae", "#3f7a12", "#5f9a1a", "#ffffff"], ["#0d1307", "#17230d", "#0a1005", "#172010", "#eaf5d2", "#9fb77a", "#28391a", "#9ccf4a", "#d4ec7a", "#14210a"]],
+    ["lavender", "Lavender Dream", "💜", "epic", "Langit ungu penuh bintang, kartu kaca bersinar.", "stars", "Sora", true, true,
+      ["#eadfff", "#d9c8ff", "#f6efff", "#fcf9ff", "#2b1659", "#7d63b3", "#d7c6f7", "#8b3dff", "#d048ff", "#ffffff"], ["#0f0720", "#1f0e44", "#0b0518", "#1b1033", "#f1e8ff", "#ae97e0", "#34205f", "#a56bff", "#e07bff", "#1a0838"]],
+    ["aurora", "Aurora", "🌌", "epic", "Cahaya utara hijau ke biru dengan bintang berkelip.", "stars", "Space Grotesk", true, true,
+      ["#dff7f1", "#d6e9ff", "#efe4ff", "#f8fffd", "#0b2f3a", "#4f8190", "#bfe5df", "#0e9f6e", "#3b6fe0", "#ffffff"], ["#040d16", "#082a35", "#1a0f3a", "#0b1c27", "#e5fff7", "#86c4b8", "#153646", "#2ee6a6", "#7aa2ff", "#03140f"]],
+    ["neon", "Neon Cyber", "⚡", "legend", "Garis neon cyan dan magenta, bara listrik di malam kota.", "embers", "Space Grotesk", true, true,
+      ["#e6fbff", "#f0e6ff", "#ffe6f6", "#fbfeff", "#08233a", "#4b7794", "#bfe6f2", "#0891b2", "#d6247f", "#ffffff"], ["#05050f", "#0a0a22", "#12061f", "#0d0d26", "#e8f9ff", "#7fb0cc", "#1d1f55", "#19e3ff", "#ff3ea5", "#02121a"]],
+    ["gold", "Emas Prestise", "👑", "legend", "Hitam dan emas dengan kilau mewah. Untuk kolektor sejati.", "sparkle", "Playfair Display", true, true,
+      ["#fff1c9", "#ffe6a3", "#fff8e1", "#fffcf1", "#3b2800", "#8a6a1c", "#f0d98f", "#c8920a", "#f5c518", "#2a1c00"], ["#0c0905", "#1c1507", "#120d04", "#1a140a", "#fff1c8", "#cdb36a", "#3b2e12", "#f5c518", "#ffe27a", "#261a00"]]
   ];
   var DEF_MIS = [
     ["m_days", "Anak Rajin", "Buka Study Hub di 3 hari berbeda.", "📅", "days", 3, "sakura"],
-    ["m_forum", "Aktif di Forum", "Kirim 10 pesan di forum kelas.", "💬", "forum", 10, "mint"],
-    ["m_tasks", "Pejuang Tugas", "Selesaikan 5 tugas.", "✅", "tasks", 5, "ocean"],
+    ["m_tasks", "Pejuang Tugas", "Selesaikan 5 tugas.", "✅", "tasks", 5, "snow"],
+    ["m_forum", "Aktif di Forum", "Kirim 10 pesan di forum kelas.", "💬", "forum", 10, "ocean"],
     ["m_streak", "Streak 7 Hari", "Buka aplikasi 7 hari berturut-turut.", "🔥", "streak", 7, "sunset"],
-    ["m_avatar", "Tampil Beda", "Pasang foto profilmu.", "🖼️", "avatar", 1, "lavender"],
     ["m_upload", "Berbagi Itu Indah", "Upload 3 materi untuk teman sekelas.", "📤", "uploads", 3, "matcha"],
-    ["m_chat", "Teman Kelas", "Kirim 40 pesan (forum + grup).", "🤝", "msgs", 40, "neon"],
-    ["m_collect", "Kolektor", "Kumpulkan 5 skin.", "🏆", "collected", 5, "gold"]
+    ["m_avatar", "Tampil Beda", "Pasang foto profilmu.", "🖼️", "avatar", 1, "lavender"],
+    ["m_chat", "Teman Kelas", "Kirim 40 pesan (forum + grup).", "🤝", "msgs", 40, "aurora"],
+    ["m_react", "Si Paling Suportif", "Beri 20 reaksi di pesan teman.", "👍", "reacts", 20, "neon"],
+    ["m_collect", "Kolektor", "Kumpulkan 6 skin.", "🏆", "collected", 6, "gold"]
   ];
   function defCfg() {
-    var skins = [{ id: "default", name: "Klasik", emoji: "⚪", rarity: "common", desc: "Tampilan bawaan. Ikut tema dan warna aksen pilihanmu.", free: true, light: pal(["#f2f2f4", "#ffffff", "#111113", "#6b6b73", "#e2e2e6", "#111111", "#ffffff"]), dark: pal(["#000000", "#101012", "#f2f2f3", "#8e8e93", "#242428", "#e5e5e5", "#111111"]) }];
-    DEF_SKINS.forEach(function (s) { skins.push({ id: s[0], name: s[1], emoji: s[2], rarity: s[3], desc: s[4], free: false, light: pal(s[5]), dark: pal(s[6]) }); });
-    return { v: 1, skins: skins, missions: DEF_MIS.map(function (m) { return { id: m[0], title: m[1], desc: m[2], icon: m[3], metric: m[4], target: m[5], reward: m[6], active: true }; }) };
+    var skins = [{ id: "default", name: "Klasik", emoji: "⚪", rarity: "common", desc: "Tampilan bawaan. Ikut tema dan warna aksen pilihanmu.", fx: "", font: "", glass: false, glow: false, free: true,
+      light: pal(["#f2f2f4", "#f2f2f4", "#f2f2f4", "#ffffff", "#111113", "#6b6b73", "#e2e2e6", "#111111", "#111111", "#ffffff"]), dark: pal(["#000000", "#000000", "#000000", "#101012", "#f2f2f3", "#8e8e93", "#242428", "#e5e5e5", "#e5e5e5", "#111111"]) }];
+    DEF_SKINS.forEach(function (s) { skins.push({ id: s[0], name: s[1], emoji: s[2], rarity: s[3], desc: s[4], fx: s[5], font: s[6], glass: s[7], glow: s[8], free: false, light: pal(s[9]), dark: pal(s[10]) }); });
+    return { v: 2, skins: skins, missions: DEF_MIS.map(function (m) { return { id: m[0], title: m[1], desc: m[2], icon: m[3], metric: m[4], target: m[5], reward: m[6], active: true }; }) };
   }
   function clean(c) {
     if (!c || !Array.isArray(c.skins) || !Array.isArray(c.missions)) return null;
     var col = function (v) { return /^#[0-9a-f]{6}$/i.test(v) ? v : "#888888"; };
-    var cp = function (p) { if (!p) return null; var o = {}; PKEYS.forEach(function (k) { o[k[0]] = col(p[k[0]]); }); return o; };
+    var cp = function (p) { if (!p) return null; var o = {}; PKEYS.forEach(function (k) { var v = p[k[0]]; if (v == null) v = (k[0] === "bg2" || k[0] === "bg3") ? p.bg : k[0] === "brand2" ? p.brand : null; o[k[0]] = col(v); }); return o; };
     var slug = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); };
-    var skins = c.skins.map(function (s) { return { id: slug(s.id), name: String(s.name || "Skin").slice(0, 30), emoji: String(s.emoji || "🎨").slice(0, 4), rarity: RAR[s.rarity] ? s.rarity : "common", desc: String(s.desc || "").slice(0, 120), free: !!s.free, light: cp(s.light), dark: cp(s.dark) }; }).filter(function (s) { return s.id && s.light && s.dark; });
+    var skins = c.skins.map(function (s) { return { id: slug(s.id), name: String(s.name || "Skin").slice(0, 30), emoji: String(s.emoji || "🎨").slice(0, 4), rarity: has(RAR, s.rarity) ? s.rarity : "common", desc: String(s.desc || "").slice(0, 120), fx: has(FXS, s.fx) ? s.fx : "", font: has(FONTS, s.font) ? s.font : "", glass: !!s.glass, glow: !!s.glow, free: !!s.free, light: cp(s.light), dark: cp(s.dark) }; }).filter(function (s) { return s.id && s.light && s.dark; });
     if (!skins.some(function (s) { return s.id === "default"; })) skins.unshift(defCfg().skins[0]);
-    var missions = c.missions.map(function (m) { return { id: slug(m.id), title: String(m.title || "Misi").slice(0, 40), desc: String(m.desc || "").slice(0, 120), icon: String(m.icon || "🎯").slice(0, 4), metric: METRICS[m.metric] ? m.metric : "days", target: Math.max(1, Math.min(9999, Math.floor(+m.target) || 1)), reward: slug(m.reward), active: m.active !== false }; }).filter(function (m) { return m.id; });
-    return { v: 1, skins: skins, missions: missions };
+    var missions = c.missions.map(function (m) { return { id: slug(m.id), title: String(m.title || "Misi").slice(0, 40), desc: String(m.desc || "").slice(0, 120), icon: String(m.icon || "🎯").slice(0, 4), metric: has(METRICS, m.metric) ? m.metric : "days", target: Math.max(1, Math.min(9999, Math.floor(+m.target) || 1)), reward: slug(m.reward), active: m.active !== false }; }).filter(function (m) { return m.id; });
+    return { v: 2, skins: skins, missions: missions };
   }
   var jget = function (k) { try { return JSON.parse(LS.getItem(k)); } catch (e) { return null; } };
-  var CFG = clean(jget("s5_sk_cfg")) || defCfg();
+  var CFG = (function () { var r = jget("s5_sk_cfg"); return (r && r.v >= 2 && clean(r)) || defCfg(); })();
   var saveCfg = function () { try { LS.setItem("s5_sk_cfg", JSON.stringify(CFG)); } catch (e) {} };
 
   /* ---------- state pengguna ---------- */
@@ -8852,14 +8891,67 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
   /* ---------- menerapkan skin ---------- */
   var isDark = function () { var t = document.documentElement.getAttribute("data-theme"); return t === "dark" || (!t && window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches); };
   var _applyTheme = window.applyTheme;
+  var FL = {};
+  function loadFont(n) { if (!n || FL[n]) return; FL[n] = 1; var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + encodeURIComponent(n).replace(/%20/g, "+") + ":wght@500;700&display=swap"; document.head.appendChild(l); }
+
+  /* efek partikel latar (ringan, berhenti saat tab tersembunyi / gerak dikurangi) */
+  var FX = { c: null, raf: 0, key: "", rs: null };
+  function fxStop() { if (FX.raf) cancelAnimationFrame(FX.raf); FX.raf = 0; if (FX.rs) window.removeEventListener("resize", FX.rs); FX.rs = null; if (FX.c && FX.c.remove) FX.c.remove(); FX.c = null; FX.key = ""; }
+  function fxStart(type, p, dark) {
+    var key = type + "|" + (dark ? 1 : 0) + "|" + p.brand; if (FX.key === key) return; fxStop(); if (!type) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var c = document.createElement("canvas"); c.id = "skFx"; document.body.appendChild(c); FX.c = c; FX.key = key;
+    var x = c.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5), N = window.innerWidth < 700 ? 16 : 30, P = [], cols = [p.brand, p.brand2];
+    var size = function () { W = window.innerWidth; H = window.innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); FX.rs = size; window.addEventListener("resize", size);
+    var R = Math.random, down = type === "petals" || type === "snow", still = type === "stars" || type === "sparkle";
+    function mk(first) {
+      var o = { x: R() * W, y: first || still ? R() * H : (down ? -20 : H + 20), r: 0, vy: 0, ph: R() * 6.28, sp: .4 + R() * 1.2, col: cols[R() < .5 ? 0 : 1], a: .5 + R() * .4, rot: R() * 6.28 };
+      if (type === "petals") { o.r = 5 + R() * 7; o.vy = .5 + R() * .9; }
+      else if (type === "snow") { o.r = 1.5 + R() * 2.2; o.vy = .35 + R() * .7; o.col = dark ? "#ffffff" : p.brand2; }
+      else if (type === "bubbles") { o.r = 3 + R() * 9; o.vy = -(.3 + R() * .7); }
+      else if (type === "embers") { o.r = 1 + R() * 2.2; o.vy = -(.4 + R() * 1); }
+      else if (type === "stars") { o.r = .6 + R() * 1.5; o.col = dark ? "#ffffff" : p.brand; }
+      else { o.r = 3 + R() * 5; o.col = dark ? p.brand2 : p.brand; }
+      return o;
+    }
+    for (var i = 0; i < (still ? N * 2 : N); i++) P.push(mk(true));
+    function frame(ts) {
+      FX.raf = requestAnimationFrame(frame); var t = ts / 1000; x.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var o = P[i]; x.fillStyle = x.strokeStyle = o.col;
+        if (still) {
+          var tw = .5 + .5 * Math.sin(t * o.sp * 1.6 + o.ph); x.globalAlpha = (type === "stars" ? .25 : .1) + tw * (type === "stars" ? .7 : .85);
+          if (type === "stars") { x.beginPath(); x.arc(o.x, o.y, o.r, 0, 6.28); x.fill(); }
+          else { var s = o.r * (.5 + tw); x.beginPath(); x.moveTo(o.x, o.y - s * 2); x.lineTo(o.x + s * .5, o.y - s * .5); x.lineTo(o.x + s * 2, o.y); x.lineTo(o.x + s * .5, o.y + s * .5); x.lineTo(o.x, o.y + s * 2); x.lineTo(o.x - s * .5, o.y + s * .5); x.lineTo(o.x - s * 2, o.y); x.lineTo(o.x - s * .5, o.y - s * .5); x.closePath(); x.fill(); }
+          continue;
+        }
+        o.y += o.vy; o.x += Math.sin(t * o.sp + o.ph) * (type === "embers" ? .5 : .6); o.rot += .01 * o.sp;
+        if (o.y > H + 24 || o.y < -24) { P[i] = mk(false); continue; }
+        if (type === "embers") x.globalAlpha = Math.max(0, Math.min(.9, o.y / H)); else x.globalAlpha = o.a;
+        x.beginPath();
+        if (type === "petals") { x.save(); x.translate(o.x, o.y); x.rotate(o.rot); x.ellipse(0, 0, o.r, o.r * .55, 0, 0, 6.28); x.fill(); x.restore(); }
+        else if (type === "bubbles") { x.globalAlpha = .45; x.lineWidth = 1.2; x.arc(o.x, o.y, o.r, 0, 6.28); x.stroke(); x.globalAlpha = .08; x.fill(); }
+        else { x.arc(o.x, o.y, o.r, 0, 6.28); x.fill(); }
+      }
+      x.globalAlpha = 1;
+    }
+    FX.raf = requestAnimationFrame(frame);
+  }
+
+  var OFF = ["--bg", "--bg2", "--bg3", "--surface", "--ink", "--mute", "--line", "--brand2", "--skin-emoji", "--font-d"];
   function applySkin() {
     var r = document.documentElement, s = ST && skinOf(ST.equipped), on = s && s.id !== "default" && unl(s.id);
     if (!on) {
-      if (r.dataset.skin) { delete r.dataset.skin; ["--bg", "--surface", "--ink", "--mute", "--line"].forEach(function (v) { r.style.removeProperty(v); }); if (_applyTheme) _applyTheme(); }
+      if (r.dataset.skin) { delete r.dataset.skin; r.removeAttribute("data-glass"); r.removeAttribute("data-glow"); OFF.forEach(function (v) { r.style.removeProperty(v); }); fxStop(); if (_applyTheme) _applyTheme(); }
       return;
     }
-    var p = isDark() ? s.dark : s.light; r.dataset.skin = s.id;
+    var d = isDark(), p = d ? s.dark : s.light; r.dataset.skin = s.id;
     Object.keys(VARS).forEach(function (k) { r.style.setProperty(VARS[k], p[k]); });
+    r.style.setProperty("--skin-emoji", '"' + s.emoji + '"');
+    if (s.font) { loadFont(s.font); r.style.setProperty("--font-d", "'" + s.font + "',system-ui,sans-serif"); } else r.style.removeProperty("--font-d");
+    s.glass ? r.setAttribute("data-glass", "1") : r.removeAttribute("data-glass"); s.glow ? r.setAttribute("data-glow", "1") : r.removeAttribute("data-glow");
+    fxStart(s.fx, p, d);
     var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = p.bg;
   }
   if (_applyTheme) window.applyTheme = function () { _applyTheme(); applySkin(); };
@@ -8874,15 +8966,18 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
   }
 
   /* ---------- tampilan ---------- */
-  var mock = function (p) { return '<div class="skm" style="background:' + p.bg + ';color:' + p.ink + '"><i style="background:' + p.brand + '"></i><div style="background:' + p.surface + ';border-color:' + p.line + '"><b style="background:' + p.ink + '"></b><b style="background:' + p.mute + ';width:55%"></b></div><u style="background:' + p.brand + ';color:' + p.onBrand + '">Aa</u></div>'; };
-  var rar = function (s) { return '<span class="skr" style="background:' + RAR[s.rarity][1] + '">' + RAR[s.rarity][0] + "</span>"; };
+  var grad = function (p) { return "linear-gradient(135deg," + p.brand + "," + p.brand2 + ")"; };
+  var bgOf = function (p) { return "linear-gradient(160deg," + p.bg + "," + p.bg2 + " 55%," + p.bg3 + ")"; };
+  var mock = function (p, e) { return '<div class="skm" style="background:' + bgOf(p) + ';color:' + p.ink + '"><em>' + esc(e || "") + '</em><i style="background:' + grad(p) + '"></i><div style="background:' + p.surface + ';border-color:' + p.line + '"><b style="background:' + p.ink + '"></b><b style="background:' + p.mute + ';width:55%"></b></div><u style="background:' + grad(p) + ';color:' + p.onBrand + '">Aa</u></div>'; };
+  var big = function (p, e) { return '<div class="skbig" style="background:' + bgOf(p) + '"><div class="h" style="background:' + grad(p) + ';color:' + p.onBrand + '"><small>Senin, 7 Des</small><b>09:41</b><em>' + esc(e || "") + '</em></div><div class="c" style="background:' + p.surface + ';border-color:' + p.line + ';color:' + p.ink + '"><b>Cloud Computing</b><span style="color:' + p.mute + '">13:00 · B1.2</span></div><div class="c" style="background:' + p.surface + ';border-color:' + p.line + ';color:' + p.ink + '"><b>Audit SI</b><span style="color:' + p.mute + '">Besok 09:15</span></div></div>'; };
+  var rar = function (s) { return '<span class="skr" style="background:' + (RAR[s.rarity] || RAR.common)[1] + '">' + (RAR[s.rarity] || RAR.common)[0] + "</span>"; };
   var bar = function (v, t) { return '<div class="skbar"><i style="width:' + Math.min(100, v / t * 100) + '%"></i></div>'; };
   function renderCol() {
     var el = $$("skCol"); if (!el || !ST) return;
     el.innerHTML = CFG.skins.map(function (s) {
       var ok = unl(s.id), on = ST.equipped === s.id, ms = misFor(s.id)[0];
       var st = on ? "✓ Sedang dipakai" : ok ? "Ketuk untuk memakai" : ms ? "🔒 " + ms.title : "🔒 Segera hadir";
-      return '<button type="button" class="skc' + (on ? " on" : "") + (ok ? "" : " lock") + '" data-sk="open" data-id="' + esc(s.id) + '">' + (ok ? "" : '<span class="sklk">🔒</span>') + mock(isDark() ? s.dark : s.light) + '<span class="skn">' + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '<span class="sks">' + esc(st) + "</span></button>";
+      return '<button type="button" class="skc' + (on ? " on" : "") + (ok ? "" : " lock") + '" data-sk="open" data-id="' + esc(s.id) + '">' + (ok ? "" : '<span class="sklk">🔒</span>') + mock(isDark() ? s.dark : s.light, s.emoji) + '<span class="skn">' + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '<span class="sks">' + esc(st) + "</span></button>";
     }).join("");
   }
   function renderMis() {
@@ -8898,7 +8993,7 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
   function openSheet(id) {
     var s = skinOf(id), sh = $$("skSheet"); if (!s || !ST) return; curSheet = id; var ok = unl(id), on = ST.equipped === id, h = "";
     h += "<h3>" + esc(s.emoji) + " " + esc(s.name) + " " + rar(s) + '</h3><p class="page-sub" style="margin:6px 0 0">' + esc(s.desc) + "</p>";
-    h += '<div class="skprev"><div>' + mock(s.light) + "<small>Terang</small></div><div>" + mock(s.dark) + "<small>Gelap</small></div></div>";
+    h += '<div class="skprev"><div>' + big(s.light, s.emoji) + "<small>Terang</small></div><div>" + big(s.dark, s.emoji) + "<small>Gelap</small></div></div>";
     if (!ok) {
       var ms = misFor(id); h += ms.length ? ms.map(function (m) { var v = Math.min(metric(m.metric), m.target); return '<div class="skmi" style="margin-bottom:10px"><div class="ic">' + esc(m.icon) + '</div><div class="tx"><b>' + esc(m.title) + "</b><small>" + esc(m.desc) + "</small>" + bar(v, m.target) + "</div><span class=\"tag\">" + v + "/" + m.target + "</span></div>" + (ready(m) ? '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="claim" data-id="' + esc(m.id) + '">Klaim hadiah</button>' : ""); }).join("") : '<p class="page-sub">Belum ada misi untuk skin ini. Tunggu update dari admin ya.</p>';
     } else h += on ? (id === "default" ? "" : '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:8px" data-sk="equip" data-id="default">Lepas skin (kembali Klasik)</button>') : '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px" data-sk="equip" data-id="' + esc(id) + '">Pakai skin ini</button>';
@@ -8908,15 +9003,15 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
 
   /* ---------- panel admin ---------- */
   var FIELDS = {
-    skin: [["name", "Nama", "t"], ["emoji", "Emoji", "t"], ["rarity", "Kelangkaan", "r"], ["desc", "Deskripsi", "t"], ["free", "Gratis untuk semua pengguna", "c"]],
+    skin: [["name", "Nama", "t"], ["emoji", "Emoji", "t"], ["rarity", "Kelangkaan", "r"], ["desc", "Deskripsi", "t"], ["fx", "Efek latar", "x"], ["font", "Font judul", "o"], ["glass", "Kartu efek kaca", "c"], ["glow", "Efek glow neon", "c"], ["free", "Gratis untuk semua pengguna", "c"]],
     mission: [["title", "Judul", "t"], ["icon", "Ikon (emoji)", "t"], ["desc", "Deskripsi", "t"], ["metric", "Syarat", "m"], ["target", "Target", "n"], ["reward", "Hadiah skin", "s"], ["active", "Misi aktif", "c"]]
   };
   var fld = function (kind, id, f, o) {
     var k = f[0], v = o[k], d = ' data-f="' + kind + "|" + id + "|" + k + '"';
     if (f[2] === "c") return '<label class="skchk"><input type="checkbox"' + d + (v ? " checked" : "") + "> " + f[1] + "</label>";
     var inp;
-    if (f[2] === "r" || f[2] === "m" || f[2] === "s") {
-      var opts = f[2] === "r" ? Object.keys(RAR).map(function (x) { return [x, RAR[x][0]]; }) : f[2] === "m" ? Object.keys(METRICS).map(function (x) { return [x, METRICS[x]]; }) : CFG.skins.filter(function (s) { return s.id !== "default"; }).map(function (s) { return [s.id, s.emoji + " " + s.name]; });
+    if (f[2] === "r" || f[2] === "m" || f[2] === "s" || f[2] === "x" || f[2] === "o") {
+      var opts = f[2] === "x" ? Object.keys(FXS).map(function (k) { return [k, FXS[k]]; }) : f[2] === "o" ? Object.keys(FONTS).map(function (k) { return [k, FONTS[k]]; }) : f[2] === "r" ? Object.keys(RAR).map(function (x) { return [x, RAR[x][0]]; }) : f[2] === "m" ? Object.keys(METRICS).map(function (x) { return [x, METRICS[x]]; }) : CFG.skins.filter(function (s) { return s.id !== "default"; }).map(function (s) { return [s.id, s.emoji + " " + s.name]; });
       inp = '<select class="input"' + d + ">" + opts.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === v ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + "</select>";
     } else inp = '<input class="input" ' + (f[2] === "n" ? 'type="number" min="1" max="9999"' : 'type="text" maxlength="120"') + d + ' value="' + esc(v) + '">';
     return '<div class="field"><label>' + f[1] + "</label>" + inp + "</div>";
@@ -8947,7 +9042,7 @@ html[data-skin] body{background-image:radial-gradient(120% 55% at 50% -8%,color-
     var a = b.dataset.ad, id = b.dataset.id;
     if (a === "pub") return publish();
     if (a === "allme") { ST.all = !ST.all; saveST(); renderAdmin(); renderAll(); return showToast(ST.all ? "Semua skin terbuka untuk akunmu (tes)." : "Skin kembali terkunci."); }
-    if (a === "addskin") { var base = skinOf("sakura") || CFG.skins[1] || CFG.skins[0]; CFG.skins.push({ id: "s_" + Date.now().toString(36), name: "Skin baru", emoji: "🎨", rarity: "common", desc: "", free: false, light: Object.assign({}, base.light), dark: Object.assign({}, base.dark) }); }
+    if (a === "addskin") { var base = skinOf("sakura") || CFG.skins[1] || CFG.skins[0]; CFG.skins.push({ id: "s_" + Date.now().toString(36), name: "Skin baru", emoji: "🎨", rarity: "common", desc: "", free: false, fx: "", font: "", glass: true, glow: false, light: Object.assign({}, base.light), dark: Object.assign({}, base.dark) }); }
     else if (a === "addmis") CFG.missions.push({ id: "m_" + Date.now().toString(36), title: "Misi baru", desc: "", icon: "🎯", metric: "days", target: 5, reward: (CFG.skins[1] || CFG.skins[0]).id, active: true });
     else if (a === "delskin") { if (!confirm("Hapus skin ini?")) return; CFG.skins = CFG.skins.filter(function (s) { return s.id !== id; }); if (ST && ST.equipped === id) ST.equipped = "default"; }
     else if (a === "delmis") { if (!confirm("Hapus misi ini?")) return; CFG.missions = CFG.missions.filter(function (m) { return m.id !== id; }); }
