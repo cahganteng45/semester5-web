@@ -8843,8 +8843,18 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     return { v: 2, skins: skins, missions: missions };
   }
   var jget = function (k) { try { return JSON.parse(LS.getItem(k)); } catch (e) { return null; } };
-  var CFG = (function () { var r = jget("s5_sk_cfg"); return (r && r.v >= 2 && clean(r)) || defCfg(); })();
-  var saveCfg = function () { try { LS.setItem("s5_sk_cfg", JSON.stringify(CFG)); } catch (e) {} };
+  /* Konfigurasi skin & misi = file "skins-config.json" di repo GitHub (dibaca semua pengguna).
+     Admin mengedit sebagai DRAF di perangkatnya, lalu menekan Publikasikan untuk menulis file itu ke GitHub. */
+  var PUB = clean(jget("s5_sk_pub")), CFG = PUB || defCfg();
+  var saveCfg = function () { try { LS.setItem("s5_sk_draft", JSON.stringify(CFG)); } catch (e) {} };
+  function pickCfg() { var d = isAdm() ? clean(jget("s5_sk_draft")) : null; CFG = d || PUB || defCfg(); }
+  async function loadPub() {
+    try {
+      var r = await fetch("skins-config.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-cache" }); if (!r.ok) return;
+      var c = clean(await r.json()); if (!c) return;
+      PUB = c; try { LS.setItem("s5_sk_pub", JSON.stringify(c)); } catch (e) {} pickCfg(); applySkin(); renderAll();
+    } catch (e) {}
+  }
 
   /* ---------- state pengguna ---------- */
   var ST = null, STU = "";
@@ -9021,18 +9031,25 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     var el = $$("skAdmin"); if (!el) return;
     var open = {}; el.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.k] = 1; });
     var h = '<div class="card"><h3>Koleksi skin &amp; misi</h3><p class="page-sub" style="margin:0">Ubah skin dan misi di bawah. Perubahan langsung tersimpan di perangkat ini. Tekan <b>Publikasikan</b> agar semua pengguna ikut menerimanya.</p></div>';
-    h += '<div class="skrow"><button type="button" class="btn btn-primary" data-ad="pub">Publikasikan ke semua</button><button type="button" class="btn btn-soft" data-ad="allme">' + (ST && ST.all ? "Kunci lagi skin saya" : "Buka semua skin (tes)") + '</button></div>';
+    h += '<div class="skrow"><button type="button" class="btn btn-primary" data-ad="pub">Publikasikan ke semua</button><button type="button" class="btn btn-line" data-ad="dl">Unduh JSON</button><button type="button" class="btn btn-line" data-ad="drop">Buang draf</button><button type="button" class="btn btn-soft" data-ad="allme">' + (ST && ST.all ? "Kunci lagi skin saya" : "Buka semua skin (tes)") + '</button></div>';
     h += '<div class="skpt">Skin (' + CFG.skins.length + ')</div>' + CFG.skins.map(function (s) {
       return '<details class="skad" data-k="s' + esc(s.id) + '"' + (open["s" + s.id] ? " open" : "") + "><summary><span>" + esc(s.emoji) + " " + esc(s.name) + "</span>" + rar(s) + '</summary><div class="bd">' + FIELDS.skin.map(function (f) { return fld("skin", s.id, f, s); }).join("") + (s.id === "default" ? "" : palForm(s, "light") + palForm(s, "dark") + '<button type="button" class="btn btn-danger" data-ad="delskin" data-id="' + esc(s.id) + '">Hapus skin</button>') + "</div></details>";
     }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-ad="addskin">+ Skin baru</button>';
     h += '<div class="skpt">Misi (' + CFG.missions.length + ')</div>' + CFG.missions.map(function (m) {
       return '<details class="skad" data-k="m' + esc(m.id) + '"' + (open["m" + m.id] ? " open" : "") + "><summary><span>" + esc(m.icon) + " " + esc(m.title) + '</span><span class="tag" style="flex:none">' + (m.active ? "aktif" : "mati") + '</span></summary><div class="bd">' + FIELDS.mission.map(function (f) { return fld("mission", m.id, f, m); }).join("") + '<button type="button" class="btn btn-danger" data-ad="delmis" data-id="' + esc(m.id) + '">Hapus misi</button></div></details>';
     }).join("") + '<button type="button" class="btn btn-line" style="width:100%;margin-bottom:14px" data-ad="addmis">+ Misi baru</button>';
+    var g = ghGet();
+    h += '<div class="card"><h3>Publikasi lewat GitHub</h3><p class="page-sub" style="margin:0 0 10px;font-size:13px">Perubahan di atas adalah <b>draf</b> yang hanya terlihat olehmu. Tekan <b>Publikasikan</b> agar file <code>skins-config.json</code> di repo GitHub-mu diperbarui, lalu semua pengguna menerimanya. Token cukup <i>fine-grained</i> untuk repo ini saja dengan izin <i>Contents: Read and write</i>. Token hanya tersimpan di browser ini.</p>'
+      + '<div class="field"><label>Repo (pemilik/nama)</label><input class="input" data-g="repo" value="' + esc(g.repo || guessRepo()) + '" placeholder="username/study-hub" autocapitalize="none"></div>'
+      + '<div class="field"><label>Branch</label><input class="input" data-g="branch" value="' + esc(g.branch || "main") + '" autocapitalize="none"></div>'
+      + '<div class="field"><label>Nama file</label><input class="input" data-g="path" value="' + esc(g.path || "skins-config.json") + '" autocapitalize="none"></div>'
+      + '<div class="field"><label>Token GitHub</label><input class="input" type="password" data-g="token" value="" autocomplete="off" placeholder="' + (g.token ? "Tersimpan di browser ini (ketik untuk mengganti)" : "github_pat_...") + '"></div></div>';
     h += '<div class="card"><h3>Cadangan &amp; reset</h3><div class="skrow"><button type="button" class="btn btn-line" data-ad="export">Ekspor JSON</button><button type="button" class="btn btn-line" data-ad="import">Impor JSON</button><button type="button" class="btn btn-danger" data-ad="reset">Reset ke bawaan</button></div><textarea class="input" id="skJson" placeholder="Tempel JSON konfigurasi di sini lalu tekan Impor" spellcheck="false"></textarea></div>';
     el.innerHTML = h;
   }
   function adminInput(e) {
-    var t = e.target, f = t.dataset && t.dataset.f; if (!f) return; var p = f.split("|"), kind = p[0], id = p[1], key = p[2];
+    var t = e.target; if (t.dataset && t.dataset.g) { if (e.type !== "change") return; var gg = ghGet(); if (t.dataset.g === "token" && !t.value.trim()) return; gg[t.dataset.g] = t.value.trim(); try { LS.setItem("s5_sk_gh", JSON.stringify(gg)); } catch (x) {} return; }
+    var f = t.dataset && t.dataset.f; if (!f) return; var p = f.split("|"), kind = p[0], id = p[1], key = p[2];
     var val = t.type === "checkbox" ? t.checked : t.type === "number" ? Math.max(1, Math.min(9999, Math.floor(+t.value) || 1)) : t.value;
     if (kind === "pal") { var s = skinOf(id), q = key.split("."); if (s) s[q[0]][q[1]] = val; }
     else { var o = (kind === "skin" ? skinOf(id) : CFG.missions.filter(function (m) { return m.id === id; })[0]); if (!o) return; o[key] = val; if (kind === "skin" && key === "name" || key === "title") { var sm = t.closest("details").querySelector("summary span"); if (sm) sm.textContent = (kind === "skin" ? o.emoji + " " + o.name : o.icon + " " + o.title); } }
@@ -9041,6 +9058,8 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
   function adminClick(b) {
     var a = b.dataset.ad, id = b.dataset.id;
     if (a === "pub") return publish();
+    if (a === "dl") return download();
+    if (a === "drop") { if (!confirm("Buang draf dan kembali ke versi yang dipublikasikan?")) return; try { LS.removeItem("s5_sk_draft"); } catch (e) {} pickCfg(); applySkin(); renderAdmin(); renderAll(); return showToast("Draf dibuang."); }
     if (a === "allme") { ST.all = !ST.all; saveST(); renderAdmin(); renderAll(); return showToast(ST.all ? "Semua skin terbuka untuk akunmu (tes)." : "Skin kembali terkunci."); }
     if (a === "addskin") { var base = skinOf("sakura") || CFG.skins[1] || CFG.skins[0]; CFG.skins.push({ id: "s_" + Date.now().toString(36), name: "Skin baru", emoji: "🎨", rarity: "common", desc: "", free: false, fx: "", font: "", glass: true, glow: false, light: Object.assign({}, base.light), dark: Object.assign({}, base.dark) }); }
     else if (a === "addmis") CFG.missions.push({ id: "m_" + Date.now().toString(36), title: "Misi baru", desc: "", icon: "🎯", metric: "days", target: 5, reward: (CFG.skins[1] || CFG.skins[0]).id, active: true });
@@ -9051,13 +9070,30 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     else if (a === "import") { var c = null; try { c = clean(JSON.parse($$("skJson").value)); } catch (e) {} if (!c) return showToast("JSON tidak valid.", true); CFG = c; showToast("Konfigurasi diimpor."); }
     saveCfg(); applySkin(); renderAdmin(); renderAll();
   }
+  var ghGet = function () { return jget("s5_sk_gh") || {}; };
+  function guessRepo() { var h = location.hostname.match(/^([^.]+)\.github\.io$/i), seg = location.pathname.split("/")[1]; return h && seg ? h[1] + "/" + seg : ""; }
   async function publish() {
-    var d = await sapi("/api/skins/config", { config: CFG });
-    showToast(d ? "Dipublikasikan ke semua pengguna ✅" : "Server belum mendukung skin. Tersimpan di perangkat ini saja.", !d);
+    var g = ghGet(), repo = (g.repo || guessRepo()).trim(), path = (g.path || "skins-config.json").trim(), br = (g.branch || "main").trim();
+    if (!repo || !g.token) return showToast("Isi repo dan token GitHub dulu di kartu Publikasi.", true);
+    var json = JSON.stringify(CFG, null, 1), url = "https://api.github.com/repos/" + repo + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+    var H = { Authorization: "Bearer " + g.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    try {
+      var sha, r = await fetch(url + "?ref=" + encodeURIComponent(br), { headers: H });
+      if (r.ok) sha = (await r.json()).sha; else if (r.status !== 404) throw new Error(r.status === 401 ? "token ditolak" : "GitHub " + r.status);
+      var body = { message: "Update skin & misi Study Hub", content: btoa(unescape(encodeURIComponent(json))), branch: br }; if (sha) body.sha = sha;
+      var w = await fetch(url, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, H), body: JSON.stringify(body) });
+      if (!w.ok) { var er = await w.json().catch(function () { return {}; }); throw new Error(er.message || "GitHub " + w.status); }
+      PUB = clean(JSON.parse(json)); try { LS.setItem("s5_sk_pub", JSON.stringify(PUB)); } catch (e) {}
+      showToast("Terkirim ke GitHub ✅ Pengguna menerimanya dalam 1–2 menit.");
+    } catch (e) { showToast("Gagal publikasi: " + e.message, true); }
+  }
+  function download() {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(CFG, null, 1)], { type: "application/json" })); a.download = "skins-config.json"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
   /* ---------- sinkron server (opsional) ---------- */
-  var srvOK = true;
+  var srvOK = false; // ubah ke true bila suatu saat backend punya endpoint /api/skins/*
   async function sapi(path, body) {
     if (!srvOK) return null;
     try {
@@ -9138,9 +9174,10 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
 
   /* ---------- mulai ---------- */
   function boot() {
-    mount(); loadST(); applySkin();
-    var SYN = "";
+    pickCfg(); mount(); loadST(); applySkin(); loadPub();
+    var SYN = "", ADM = false;
     setInterval(function () {
+      if (isAdm() !== ADM) { ADM = isAdm(); pickCfg(); applySkin(); renderAll(); }
       if (who() !== STU) { loadST(); applySkin(); renderAll(); }
       var cu = ""; try { cu = String(currentUser || "").toLowerCase(); } catch (e) {}
       if (cu && cu !== SYN) { SYN = cu; try { LS.setItem("s5_sk_last", cu); } catch (e) {} loadST(); touchDay(); pull(); }
@@ -9149,7 +9186,7 @@ html[data-glow="1"] .card,html[data-glow="1"] .tcard,html[data-glow="1"] .sch,ht
     if (window.matchMedia) matchMedia("(prefers-color-scheme:dark)").addEventListener("change", function () { applySkin(); renderAll(); });
     if (document.documentElement.dataset.skin !== undefined) renderAll();
   }
-  window.StudySkin = { track: track, state: function () { return ST; }, config: function () { return CFG; }, equip: equip, claim: claim, apply: applySkin };
+  window.StudySkin = { publish: publish, reload: loadPub, track: track, state: function () { return ST; }, config: function () { return CFG; }, equip: equip, claim: claim, apply: applySkin };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
